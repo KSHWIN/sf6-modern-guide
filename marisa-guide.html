@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>現代瑪莉莎 總整理｜SF6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+TC:wght@700;900&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone:#14110e; --stone-2:#1d1915; --stone-3:#262019; --parch:#efe6d2; --parch-dim:#b9ad94;
+    --gold:#c9a24a; --gold-hi:#f0d38a; --warn:#e0b341; --green:#9ec7a4; --bad:#ff7a6b; --blue:#7fb3d6;
+    --line:rgba(201,162,74,.28);
+    --c-b:#4dffa6; --c-t:#5fd3e0; --c-u:#d99bff; --c-w:#c8c0ad;
+    --n-br:#ffcf1a; --n-arrow:#ff4a1c; --n-l:#3fdcff; --n-m:#ffe21a; --n-h:#ff2d2d; --n-auto:#d457ff; --n-sp:#4dffa6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Serif TC","Songti TC",serif;color:var(--parch);line-height:1.75;min-height:100vh;
+    background:radial-gradient(1200px 600px at 80% -10%, rgba(163,48,42,.22), transparent 60%),
+               radial-gradient(900px 500px at -10% 30%, rgba(201,162,74,.10), transparent 60%), var(--stone)}
+  .wrap{max-width:1100px;margin:0 auto;padding:52px 24px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:18px}
+  .eyebrow{font-family:Cinzel,serif;letter-spacing:.4em;font-size:.78rem;color:var(--gold)}
+  h1{font-weight:900;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;margin:.2em 0 .25em}
+  .sub{color:var(--parch-dim);max-width:70ch} .sub b{color:var(--parch)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;font-size:.86rem;color:var(--parch-dim)}
+  .legend div{display:flex;align-items:center;gap:8px}
+
+  nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;margin-bottom:18px;background:linear-gradient(var(--stone) 80%,transparent)}
+  nav a{font-size:.82rem;font-weight:600;color:var(--parch);text-decoration:none;border:1px solid var(--line);padding:.25em .85em;border-radius:999px;background:var(--stone)}
+  nav a:hover{border-color:var(--gold);color:var(--gold-hi)}
+
+  .caveat{display:flex;gap:12px;background:linear-gradient(90deg,rgba(224,179,65,.12),transparent);border-left:3px solid var(--warn);padding:12px 16px;margin-bottom:28px;font-size:.9rem}
+  .caveat b{color:var(--warn)}
+
+  .section-title{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--gold);font-size:.8rem;margin:62px 0 4px;display:flex;align-items:center;gap:14px;scroll-margin-top:72px}
+  .section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2{font-size:1.95rem;font-weight:900;margin-bottom:4px}
+  .sd{color:var(--parch-dim);margin-bottom:20px;font-size:.93rem} .sd b{color:var(--parch)}
+  h3{font-size:1.25rem;font-weight:900;margin:30px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;scroll-margin-top:72px}
+  h3 .lv{font-family:"Noto Sans TC",sans-serif;font-size:.78rem;background:var(--gold);color:var(--stone);padding:.12em .6em;border-radius:3px}
+
+  /* source pills */
+  .src{display:inline-flex;align-items:center;gap:3px;font-family:"Noto Sans TC",sans-serif;font-size:.68rem;font-weight:700;line-height:1;padding:.28em .55em;border-radius:999px;text-decoration:none;white-space:nowrap;vertical-align:2px;border:1px solid currentColor}
+  .src.b{color:var(--c-b);background:rgba(77,255,166,.10)} .src.t{color:var(--c-t);background:rgba(95,211,224,.10)}
+  .src.u{color:var(--c-u);background:rgba(217,155,255,.10)} .src.w{color:var(--c-w);background:rgba(200,192,173,.08)}
+  a.src:hover{filter:brightness(1.25)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}
+  .card{background:var(--stone-2);border:1px solid var(--line);border-radius:7px;padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+  .card h4{font-size:1.07rem;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h4 small{font-weight:400;font-size:.76rem;color:var(--parch-dim)}
+  ul.p{list-style:none;display:grid;gap:6px}
+  ul.p li{position:relative;padding-left:16px;font-size:.88rem;color:var(--parch-dim)}
+  ul.p li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  ul.p li b{color:var(--parch)} .w{color:var(--warn)} .ng{color:var(--bad);font-weight:900} .ok{color:var(--green);font-weight:900}
+
+  .big{background:linear-gradient(135deg,rgba(201,162,74,.16),rgba(201,162,74,.03));border:1px solid var(--gold);border-radius:9px;padding:22px 24px;margin-bottom:14px}
+  .big .q{font-size:1.32rem;font-weight:900;line-height:1.55} .big .q em{font-style:normal;color:var(--gold-hi)}
+  .big p{margin-top:8px;color:var(--parch-dim);font-size:.9rem}
+
+  .tops{counter-reset:k;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+  .top{counter-increment:k;display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--stone-2);border:1px solid var(--line);border-radius:7px;padding:14px 16px;font-size:.9rem}
+  .top::before{content:counter(k);font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:1.6rem;color:var(--gold);line-height:1;min-width:1.2em;text-align:center}
+  .top b{color:var(--gold-hi)}
+
+  /* notation */
+  .nota{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;font-size:1.18rem;line-height:1.55;
+    background:linear-gradient(180deg,#0d0b0a,#1b1512);border:1px solid rgba(255,207,26,.25);border-radius:6px;padding:6px 11px;display:inline-flex;flex-wrap:wrap;max-width:100%;vertical-align:middle}
+  .nota span{paint-order:stroke fill;-webkit-text-stroke:4px #000;text-shadow:0 2px 0 #000}
+  .nota .seg{display:inline-flex;flex-wrap:nowrap;-webkit-text-stroke:0;border-radius:5px;transition:.2s}
+  .nota .seg.lit{background:rgba(255,207,26,.22);box-shadow:0 0 0 2px var(--n-br)}
+  .nota .br{color:var(--n-br)} .nota .ar{color:var(--n-arrow)} .nota .l{color:var(--n-l)} .nota .m{color:var(--n-m)} .nota .h{color:var(--n-h)}
+  .nota .auto{color:var(--n-auto);font-size:.82em} .nota .sp{color:var(--n-sp)} .nota .sys{color:#fff}
+  .nota .plus{color:var(--n-br)} .nota .dot{color:#fff} .nota .txt{color:#fff;font-size:.82em}
+  .nota.lg{font-size:1.45rem;padding:10px 14px}
+
+  .tw{overflow-x:auto;background:var(--stone-2);border:1px solid var(--line);border-radius:8px;padding:4px 12px 8px}
+  table{width:100%;border-collapse:collapse;font-size:.86rem}
+  th{text-align:left;color:var(--gold-hi);border-bottom:1px solid var(--gold);padding:8px;white-space:nowrap}
+  td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top;color:var(--parch-dim)} td b{color:var(--parch)}
+
+  /* combos */
+  .combo{background:linear-gradient(180deg,var(--stone-2),var(--stone));border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px;display:grid;gap:9px}
+  .combo.test{border-style:dashed}
+  .combo .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .combo .hd b{font-size:1.08rem;font-weight:900}
+  .combo .meta{font-size:.84rem;color:var(--parch-dim)} .combo .meta b{color:var(--gold-hi)} .combo .meta .c{color:var(--blue)}
+  .combo .why{font-size:.86rem;color:var(--parch-dim)} .combo .why b{color:var(--parch)}
+  .badge{font-family:"Noto Sans TC",sans-serif;font-size:.7rem;font-weight:900;padding:.15em .65em;border-radius:999px;white-space:nowrap}
+  .badge.easy{color:var(--green);border:1px solid var(--green);background:rgba(158,199,164,.14)}
+  .badge.pop{color:var(--gold-hi);border:1px solid var(--gold-hi);background:rgba(240,211,138,.12)}
+  .badge.hard{color:#e8826b;border:1px solid #e8826b}
+  .badge.test{color:var(--warn);border:1px dashed var(--warn)}
+  .play{margin-left:auto;font:inherit;font-size:.8rem;font-weight:600;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.3em .9em;border-radius:3px;cursor:pointer}
+  .play:hover{background:var(--gold);color:var(--stone)} .play:disabled{opacity:.4}
+
+  /* frame bars */
+  .bars{display:grid;gap:7px;font-family:"Noto Sans TC",sans-serif;font-size:.85rem;margin:10px 0 14px}
+  .bar{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center}
+  .bar .tr{position:relative;height:18px;background:rgba(255,255,255,.06);border-radius:3px}
+  .bar .f{position:absolute;inset:0 auto 0 0;border-radius:3px} .bar .lim{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+
+  /* three piece */
+  .set{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .piece{background:var(--stone-2);border:1px solid var(--gold);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:9px;position:relative}
+  .piece .no{position:absolute;top:-13px;left:16px;font-family:"Noto Sans TC",sans-serif;font-weight:900;background:var(--gold);color:var(--stone);border-radius:4px;padding:.05em .6em;font-size:.82rem}
+  .piece h4{font-size:1.3rem;font-weight:900} .piece h4 small{display:block;font-size:.8rem;color:var(--gold-hi);font-weight:600}
+  .piece .role{font-size:.82rem;color:var(--c-t);font-weight:700}
+
+  .ladder{display:grid;gap:12px}
+  .rung{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--stone-2);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+  .rung .rk{font-weight:900;font-size:1.12rem;color:var(--gold-hi);line-height:1.35} .rung .rk small{display:block;font-size:.76rem;color:var(--parch-dim);font-weight:400;margin-top:4px}
+
+  .steps{counter-reset:s;display:grid;gap:9px;list-style:none}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--stone-2);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font-size:.9rem;color:var(--parch-dim)}
+  .steps li::before{content:counter(s);font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:1.35rem;color:var(--gold);text-align:center}
+  .steps li b{color:var(--gold-hi)}
+
+  footer{border-top:1px solid var(--line);padding-top:18px;margin-top:64px;font-size:.8rem;color:var(--parch-dim)}
+  footer a{color:var(--gold)} footer li{margin-left:1.2em}
+  @media (max-width:820px){ .set{grid-template-columns:1fr} .rung{grid-template-columns:1fr} }
+  @media (max-width:720px){ .wrap{padding:34px 14px 72px} .nota{font-size:1rem} .nota.lg{font-size:1.15rem} .bar{grid-template-columns:84px 1fr 96px} }
+</style>
+</head>
+<body>
+<div class="wrap" id="doc">
+
+<header>
+  <div class="eyebrow">STREET FIGHTER 6 · MODERN MARISA · COMPENDIUM</div>
+  <h1>現代瑪莉莎 總整理</h1>
+  <p class="sub">把三份資料整合在一起：連段圖解、<b>白鴿</b>的現代瑪莉莎教學（上下集）、<b>野生的淡水人</b>的瑪莉莎教學（第一、二集）。內容依主題排列，每一點後面標明是誰教的；影片標籤點了會跳到那一段。按法全部用<b>現代操作</b>，用【 】一段一段寫。</p>
+  <div class="legend">
+    <div><span class="src b">白鴿</span> 現代瑪莉莎教學，上集 S1～S2、下集 S3</div>
+    <div><span class="src t">淡水人</span> 野生的淡水人，Master，<b style="color:var(--parch)">經典操作</b></div>
+    <div><span class="src u">你提供</span> 你給的連段圖片、幀數表、實測結果</div>
+    <div><span class="src w">網路攻略</span> 日本玩家文章、社群攻略</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#key">重點</a><a href="#input">按法</a><a href="#special">必殺技</a><a href="#normal">拳腳</a>
+  <a href="#why">為什麼接不到</a><a href="#combo">連段</a><a href="#neutral">立回</a><a href="#set">三件套</a>
+  <a href="#aa">對空</a><a href="#defense">防守</a><a href="#corner">角落進攻</a><a href="#rank">段位路線</a>
+  <a href="#s3">S3 改版</a><a href="#sits">狀況解法</a><a href="#mu">對手</a><a href="#practice">怎麼練</a>
+</nav>
+
+<div class="caveat"><span>⚠</span><div><b>箭頭以角色面向右邊為準</b>，站在右邊時左右相反。影片內容是用 AI 語音辨識或影片字幕整理的。淡水人用經典操作，他講的招式已經換成現代按法，標 <b>?</b> 的對應請到訓練模式的招式表核對。</div></div>
+
+<!-- =============================== KEY =============================== -->
+<div class="section-title" id="key">SUMMA</div>
+<h2>先懂這些</h2>
+<div class="sd">瑪莉莎的定位，和新手最該先記住的事。</div>
+
+<div class="big">
+  <div class="q">瑪莉莎<em>破壞力很強</em>，但<em>很難一直貼在人家臉上打摔擇</em>。<br>基本策略：<em>磨對手的動力槽、給他壓力</em>，等他因為壓力犯錯，再用高破壞力<em>快速結束戰鬥</em>。 [[t1|0:08]]</div>
+  <p>她的綠衝不快；超人拳被擋雖然是她先動，但距離太遠沒辦法打摔擇；也沒有讓對手不敢後走的「下中腳綠衝」。所以要做到兩件事：<b>看對手的動力槽挑進攻選項</b>，以及<b>中距離處理到位</b>，用走路調整距離，不要在太遠的地方做事。 [[t1|0:19]] [[t1|1:01]]</p>
+</div>
+
+<div class="tops">
+  <div class="top"><div><b>貼臉按輕 Auto，中距離按中 Auto</b>，中 Auto 兩下後放開 Auto 按 SP（短劍），不用確認有沒有打到。 [[b1|50:00]]</div></div>
+  <div class="top"><div><b>SP 短劍是萬用招</b>：對手跳過來、衝過來、亂按 DI 都按它。但它<b>擋不住下段</b>。 [[b1|28:30]] [[t1|8:18]]</div></div>
+  <div class="top"><div><b>連段只有一個核心：摸到人就接反轉拳</b>。中拳後面接 OD 版，重拳後面接重版。 [[b1|1:04:38]] [[u]]</div></div>
+  <div class="top"><div><b>新手防守三件事</b>：對空、反 DI、截綠衝。「知道對手要綠衝時，一定要截下來。」 [[b1|55:28]]</div></div>
+  <div class="top"><div><b>重 Auto 只在兩個時機用</b>：DI 打中、擋住對手凹。立回千萬別按。 [[b1|52:45]]</div></div>
+  <div class="top"><div><b>中距離做的事很單純</b>：短劍、輕超人拳、三件套（前中手、下中手綠衝、集氣站重手）。 [[t1|7:26]] [[t2|6:04]]</div></div>
+  <div class="top"><div><b>她怕摔、防守弱</b>：後衝慢，起身能凹的護甲招都會被摔，被壓時先擋，不要亂按。 [[b1|13:45]] [[w]]</div></div>
+  <div class="top"><div><b>摸到人就要把回饋打滿</b>：她能打到人的機會不多。上鑽石一定要會安全跳連段。 [[b1|1:04:11]] [[b1|1:12:50]]</div></div>
+  <div class="top"><div><b>反 DI 反不回來</b>，多半是太愛揮不能取消的拳腳。對手愛 DI 就收斂，短劍偶爾蓄滿。 [[b1|1:00:28]]</div></div>
+  <div class="top"><div><b>心態</b>：「你玩瑪莉莎還有在怕的喔？是別人要怕你，你成功一下他就死了。」 [[t2|2:17]]</div></div>
+</div>
+
+<!-- =============================== INPUT =============================== -->
+<div class="section-title" id="input">IMPERIUM</div>
+<h2>現代按法對照</h2>
+<div class="sd">同一招各家叫法不同（淡水人說「手」＝拳、「反轉手」＝反轉拳）。✓＝已確認，?＝請看招式表。</div>
+<div class="tw"><table>
+  <tr><th>招式</th><th>現代按法</th><th></th><th>說明</th></tr>
+  <tr><td><b>短劍</b><br>Gladius</td><td>{{【SP】 / 【↓↘→輕/中/重】}}</td><td class="ok">✓</td><td>一鍵 SP 最簡單，但傷害約少兩成；自己轉可以選強度 [[b1|28:30]]</td></tr>
+  <tr><td><b>超人拳</b><br>Phalanx</td><td>{{【↓SP】 / 【→↓↘輕/中/重】}}</td><td class="ok">✓</td><td>「623 或 2SP，壓著下按 SP」 [[b1|23:43]]</td></tr>
+  <tr><td><b>反轉拳</b>（反轉手）<br>Dimachaerus</td><td>{{【↓↙←輕/中/重】}} 出招後再按 {{【→】}} 追加</td><td class="ok">✓</td><td>訓練模式顯示「↓↙← ＋ 鍵 ▶ →」 [[b1|1:04:30]]；一鍵：{{【←SP】}}＝中版 [[u]]</td></tr>
+  <tr><td><b>OD 反轉拳</b></td><td>{{【↓↙←輕＋中.→輕】}}</td><td class="ok">✓</td><td>照你給的連段圖片 [[u|圖片]]；一鍵 {{【(Auto按住)←SP】}} 照你的幀數表，請實測 [[u]]</td></tr>
+  <tr><td><b>安全帽</b>（架式）<br>Scutum</td><td>{{【→SP(按住)】}}</td><td class="ok">✓</td><td>一定要用 SP 才按得出來 [[b1|16:44]]</td></tr>
+  <tr><td><b>安全帽派生</b></td><td>指令投 {{【↓＋攻擊】}}／中段 {{【→＋攻擊】}}／下段 {{【←＋攻擊】}}</td><td class="ok">✓</td><td>新手頂到人就狂按 ↓＋SP 出指令投 [[b1|17:50]]</td></tr>
+  <tr><td><b>超必殺</b></td><td>{{【↓↘→↓↘→重】}}</td><td class="ok">✓</td><td>照你給的圖片 [[u|圖片]]；三種超必殺各自按法請看招式表</td></tr>
+  <tr><td><b>中 Auto ＋ 短劍</b></td><td>{{【(Auto按住)中.中】【SP】}}</td><td class="ok">✓</td><td>按鍵紀錄：打完兩下<b>先放開 Auto</b> 再按 SP [[b1|51:58]]</td></tr>
+  <tr><td><b>站中拳</b>（站中手）TC</td><td>{{【中.中】}}</td><td class="ok">✓</td><td>中 Auto 前兩下就是這組 TC [[b1|29:48]]</td></tr>
+  <tr><td><b>後重拳</b></td><td>{{【←重】}}</td><td class="ok">✓</td><td>按鍵紀錄 [[b1|1:05:40]]</td></tr>
+  <tr><td><b>前重腳</b></td><td>{{【→重】}}</td><td class="ok">✓</td><td>按鍵紀錄看到 →＋重</td></tr>
+  <tr><td><b>蓄力站重拳</b>（站重手）</td><td>{{【重(按住)】}}</td><td>?</td><td>重拳腳都能蓄力；不蓄力時按完就放開 [[b1|40:02]]</td></tr>
+  <tr><td><b>前中拳</b>（前中手）</td><td>{{【→中】}}</td><td>?</td><td>淡水人三件套第一招</td></tr>
+  <tr><td><b>下中拳</b>（下中手）</td><td>{{【↓中】}}</td><td>?</td><td>淡水人三件套第二招</td></tr>
+  <tr><td><b>下重拳</b></td><td>{{【↓重】}}</td><td>?</td><td>對空、S3 可取消 SA</td></tr>
+  <tr><td><b>空中拳腳</b></td><td>空對空<b>不按 Auto</b>，其他時候<b>按 Auto</b></td><td class="ok">✓</td><td>S3：空中兩種拳腳都能出 [[b2|5:18]]</td></tr>
+  <tr><td><b>綠衝</b></td><td>拳腳打中時 {{【DP】}}（3 格）／平常 {{【DP→→】}}（1 格）</td><td class="ok">✓</td><td></td></tr>
+  <tr><td><b>四馬戰車</b></td><td>只在 Auto 連段裡出現</td><td class="ok">✓</td><td>現代不能自己出 [[b1|9:02]]</td></tr>
+</table></div>
+
+<!-- =============================== SPECIALS =============================== -->
+<div class="section-title" id="special">ARTES</div>
+<h2>必殺技</h2>
+<div class="sd">現代有四招可以自己出：反轉拳、短劍、超人拳、安全帽。 [[b1|8:54]]</div>
+<div class="cards">
+  <div class="card"><h4>反轉拳 <small>連段核心</small></h4><ul class="p">
+    <li>「不管什麼拳腳摸到，就接反轉拳。」 [[b1|9:38]]</li>
+    <li><b>重版、OD 版打中會彈地</b>，後面可以追擊；<b>輕、中版打中直接倒地</b>，不能追。 [[b1|10:02]] [[u]]</li>
+    <li>四個版本出招速度：<b>輕 12、OD 16、中 17、重 21 幀</b>，決定了能接在什麼後面（見「為什麼接不到」）。 [[u]]</li>
+    <li>OD 版有<b>對空無敵</b>（16 幀偏慢，少拿來對空）和<b>破甲</b>。 [[b1|10:22]] [[b1|59:05]]</li>
+  </ul></div>
+  <div class="card"><h4>短劍 <small>招牌技、萬用招</small></h4><ul class="p">
+    <li>蓄力時有護甲，但<b>只有上半身</b>，<b>下段會打破</b>。 [[b1|11:45]]</li>
+    <li><b>蓄滿有破甲</b>：對手亂按 DI，蓄滿短劍直接打倒他。蓄滿距離也會變長，對手常算錯距離被打到。 [[b1|12:25]] [[t1|8:09]]</li>
+    <li><b>中距離抽獎</b>：對手只有一下的牽制拳腳（像站中腳），很容易被短劍扛掉。 [[t1|2:53]]</li>
+    <li>OD 短劍：<b>兩層護甲、第 1 幀就有</b>，起身可凹，但被摔就沒了。 [[b1|13:17]]</li>
+    <li>S3：<b>綠衝短劍煞車</b>，按下就停住又帶護甲，對手想截綠衝都會被打。 [[b2|49:59]]</li>
+  </ul></div>
+  <div class="card"><h4>超人拳 <small>突進、穿波</small></h4><ul class="p">
+    <li>可以穿波，但要跟對手<b>幾乎同時按</b>，看到波才按來不及。 [[b1|24:44]]</li>
+    <li>打丟波角：用<b>輕或中</b>超人拳抓他丟波，越快越好；打到是懲罰反擊，<b>前前兩下</b>過去打摔擇，半條血就沒了。 [[t1|1:51]]</li>
+    <li><b>輕超人拳起飛後下段打不到</b>，專打對手的下中腳綠衝；被擋也不虧，你先動。 [[t1|6:22]]</li>
+    <li>連段收尾用重超人拳，+42 可以安全跳。 [[b1|15:38]]</li>
+    <li>OD 版：<b>破甲（能破 DI）</b>，打到對手滾到牆上彈回來，可接 SA1。 [[b1|16:00]] [[b1|1:02:52]]</li>
+  </ul></div>
+  <div class="card"><h4>安全帽 <small>架式</small></h4><ul class="p">
+    <li>第 3 幀起上半身有護甲，吸到攻擊<b>自動反擊</b>，反擊後 +1 貼臉。 [[b1|16:44]]</li>
+    <li><b>指令投</b>：現代傷害 2000（經典 2500），但一定要用，讓對手怕到想跳。 [[b1|20:27]]</li>
+    <li>中段只出第一下（第二下被擋 -21）；下段被擋 -24，只在對手剩不到 960 血、後退又不蹲時偷襲。 [[b1|18:20]] [[b2|59:54]]</li>
+    <li>新手：頂到人就<b>狂按 ↓＋SP 派生指令投</b>，對手點不出來。 [[b1|21:51]]</li>
+  </ul></div>
+</div>
+
+<!-- =============================== NORMALS =============================== -->
+<div class="section-title" id="normal">MANUS</div>
+<h2>拳腳</h2>
+<div class="sd">每一招打到或被擋之後的狀況，以及後面能接什麼。</div>
+<div class="cards">
+  <div class="card"><h4>站中拳 ⭐ {{【中.中】}}</h4><ul class="p">
+    <li>8 幀、持續 4 幀、判定好。「<b>這個揮得好，你就可以上大師</b>。」 [[b1|29:48]]</li>
+    <li>TC 兩下，畫面凍結久好確認。打到 → <b>OD 反轉拳</b>；沒打到 -8，第二下<b>一定要取消</b>（綠衝或短劍）。 [[b1|30:22]]</li>
+    <li>動力槽低、不想花資源時，可以用它代替下中手：按兩下，打到兩下會出去。 [[t1|9:24]]</li>
+  </ul></div>
+  <div class="card"><h4>前中拳 ⭐ <small>三件套第一招</small></h4><ul class="p">
+    <li>立回最優秀的拳腳：<b>出招快、距離遠</b>，往前凸。 [[b1|37:13]] [[t1|3:41]]</li>
+    <li>打到不能連段，被擋 -3。<b>絕對不能空揮</b>，空揮一定被插合。 [[b1|37:40]]</li>
+    <li>對手剛好動被打到 Counter（左邊跳黃色或紅色），就補連段再壓。 [[t1|3:54]]</li>
+  </ul></div>
+  <div class="card"><h4>下中拳 <small>三件套第二招，「靈魂」</small></h4><ul class="p">
+    <li>8 幀、可取消。打到 +7 → 接站中拳；被擋 +2 可摔，對手後走躲不掉。 [[b1|34:53]]</li>
+    <li>放在<b>碰不到對手</b>的位置抽獎，吃到綠衝或沒按好的拳腳就<b>綠衝取消</b>接連段。 [[t1|4:23]]</li>
+    <li>截綠衝：有氣帶綠衝；沒氣帶<b>重短劍</b>（Counter +2 接得上，約 2400）。 [[b1|36:00]]</li>
+  </ul></div>
+  <div class="card"><h4>站重拳 <small>三件套第三招，「立回神器」</small></h4><ul class="p">
+    <li><b>集氣站重拳</b>：被擋也有利；對手擋住後想亂動，就用站中拳打他，很好確認連段；狠一點走前偷摔。 [[t1|5:37]]</li>
+    <li>「你立回打起來不舒服，原因就是你沒有集氣站重手。」 [[t2|1:46]]</li>
+    <li>蓄力版是確反對手凹的最大連段起手；S3：<b>5HP TC 打完 +42 可以安全跳</b>。 [[b1|42:15]] [[b2|7:36]]</li>
+  </ul></div>
+  <div class="card"><h4>後重拳 {{【←重】}}</h4><ul class="p">
+    <li>8 幀、可取消，打大傷害用。沒時間確認，<b>確定會打到才出</b>。 [[b1|42:50]]</li>
+    <li><b>重攻擊起手</b>，後面接得上重反轉拳（不用鬥氣）。 [[u]]</li>
+    <li>蓄滿版有時間確認又大有利，壓起身被擋也削很多鬥氣。 [[b1|43:43]]</li>
+  </ul></div>
+  <div class="card"><h4>前重腳 {{【→重】}}</h4><ul class="p">
+    <li>14 幀、可取消；打到 ±0，通常直接帶綠衝，用畫面凍結確認。 [[b1|44:59]]</li>
+    <li>打到 → 站中腳 → 後重拳；被擋 → 指令投、打跳、2LP 煞車防凹。 [[b1|45:44]]</li>
+    <li>「前重腳只要碰到人，綠衝過去打摔擇非常強。」（三件套舊版第三招） [[t2|4:16]] [[t1|5:26]]</li>
+  </ul></div>
+  <div class="card"><h4>其他拳腳</h4><ul class="p">
+    <li><b>站中腳</b>：綠衝打到 +8 → 接後重拳；被擋 +2 可摔，但對手後走躲得掉。 [[b1|32:04]]</li>
+    <li><b>下輕拳</b>：S3 可以正常連點；按住 ↓ 按輕，再按 Auto 可接 2LK，但沒有自動確認。 [[b2|0:22]]</li>
+    <li><b>站輕拳</b>：TC 不是真連段，除非截綠衝打成 Counter。 [[b1|27:16]]</li>
+    <li><b>空中</b>：輕打背、中空對空、重跳入；垂直跳下重能打穿到背後的綠衝。 [[b1|48:36]]</li>
+  </ul></div>
+</div>
+
+<!-- =============================== WHY =============================== -->
+<div class="section-title" id="why">CUR NON</div>
+<h2>為什麼接不到？</h2>
+<div class="sd">先搞懂這條規則，大部分「接不起來」都能自己找到原因。</div>
+
+<div class="big" style="border-color:#ff7a4a;background:linear-gradient(135deg,rgba(255,74,28,.10),rgba(255,74,28,.02))">
+  <div class="q">為什麼 Auto 中兩下後面接 <em>OD 反轉拳</em>，不接<em>重反轉拳</em>？ [[u]]</div>
+  <p>重版和 OD 版打中都會彈地，看起來重版不用鬥氣最划算，但它在中拳後面<b style="color:var(--parch)">接不上，因為幀數（分數）不夠</b>。<br><b style="color:#ffcf1a">規則：下一招的出招速度，要比對手被打中後還不能動的時間短，才接得上。</b>1 秒 60 幀，慢 1 幀就會被擋。</p>
+  <div style="font-size:.82rem;color:var(--parch-dim);margin-top:12px">Auto 中兩下打中後，對手大約 <b style="color:#fff">16 幀</b>後就能動（白線）：</div>
+  <div class="bars" id="bars"></div>
+  <div class="cards">
+    <div class="card" style="background:rgba(0,0,0,.22)"><h4 style="color:#ffe21a">中攻擊起手</h4><ul class="p"><li>Auto 中兩下、站中拳 TC：對手不能動的時間<b>短</b>，只有 <b>OD 反轉拳</b>趕得上，要 2 格鬥氣。</li></ul></div>
+    <div class="card" style="background:rgba(0,0,0,.22)"><h4 style="color:#ff2d2d">重攻擊起手</h4><ul class="p"><li>後重拳、蓄力重拳：對手不能動的時間<b>長</b>，21 幀的<b>重反轉拳</b>也接得上，不用鬥氣。</li></ul></div>
+  </div>
+  <p><b style="color:#ffcf1a">結論：</b>中拳摸到人 → OD 反轉拳；後重拳或蓄力重拳打到 → 重反轉拳。白鴿也說中拳打到就接 OD 反轉拳 [[b1|1:03:24]]。幀數取自你的資料，「中拳後約 16 幀」是用你實測（中版接不上、OD 接得上）推算的。</p>
+</div>
+
+<div class="cards">
+  <div class="card"><h4>其他常見原因</h4><ul class="p">
+    <li><b>按太慢</b>：取消要在打中的瞬間輸入，可以提早轉方向，晚一點按鍵。</li>
+    <li><b>Auto 按著或放開搞錯</b>：按住 Auto 時按鍵效果會變。中 Auto 接短劍要<b>先放開 Auto</b>。 [[b1|51:58]]</li>
+    <li><b>距離太遠</b>：中拳兩下會把對手推開；極限距離打到，後面的招可能揮空。 [[b1|28:47]]</li>
+    <li><b>打中就倒地的招</b>：輕、中反轉拳打中後不能追擊。</li>
+    <li><b>第一下其實被擋</b>：看到打中才接。中 Auto 有「自動二下確認」，被擋就不會亂噴後續。 [[b1|26:13]]</li>
+    <li><b>方向轉反</b>：站在右邊時前後要反過來。</li>
+  </ul></div>
+  <div class="card"><h4>接法地圖</h4><ul class="p">
+    <li><b>Auto 中兩下</b> → <span class="ok">✓</span> OD 反轉拳　<span class="ng">✗</span> 中反轉拳（你實測）　<span class="ng">✗</span> 重反轉拳 [[u]]</li>
+    <li><b>後重拳／蓄力重拳</b> → <span class="ok">✓</span> 重反轉拳（不用氣） [[u]]</li>
+    <li><b>重或 OD 反轉拳打中（彈地）</b> → <span class="ok">✓</span> 重短劍／綠衝追擊／超必殺 [[b1|1:04:58]]</li>
+    <li><b>下輕</b> → <span class="ok">✓</span> 輕反轉拳（12 幀，打中倒地） [[u]]</li>
+    <li><b>下中拳打到（+7）</b> → <span class="ok">✓</span> 站中拳　<span class="ng">✗</span> 後重拳 [[b1|35:16]]</li>
+    <li><b>綠衝站中腳打到（+8）</b> → <span class="ok">✓</span> 後重拳 [[b1|33:19]]</li>
+  </ul></div>
+</div>
+
+<!-- =============================== COMBOS =============================== -->
+<div class="section-title" id="combo">COMBINATIONES</div>
+<h2>連段（由簡單到難）</h2>
+<div class="sd"><span class="badge easy">新手OK</span> 按法簡單　<span class="badge pop">★ 常用</span>　<span class="badge hard">進階</span>　<span class="badge test">待實測</span> 從經典攻略改寫、還沒確定現代接得上。按「▶」逐段播放。</div>
+<div id="combos"></div>
+
+<!-- =============================== NEUTRAL =============================== -->
+<div class="section-title" id="neutral">STATIO</div>
+<h2>立回</h2>
+<div class="sd">中距離怎麼打、遇到不同類型的對手怎麼辦。</div>
+<div class="cards">
+  <div class="card"><h4>中距離一般會做的事</h4><ul class="p">
+    <li><b>短劍、超人拳、三件套</b>。要更激進可以配跳、綠衝，但先把這些做好。 [[t1|7:26]]</li>
+    <li>「她的立回概念很單純：集氣站重手、下中手綠衝、前重腳。」 [[t2|1:07]] [[t2|6:04]]</li>
+    <li>瑪莉莎前進後退都慢（前衝 22 幀、後衝 25 幀），<b>用走路調整距離</b>。 [[b1|4:50]] [[t1|1:11]]</li>
+  </ul></div>
+  <div class="card"><h4>想打得龜一點：短劍模式</h4><ul class="p">
+    <li><b>Master 以下、剛玩這隻角色最推薦</b>：輕中重短劍隨便放，<b>先放個短劍在這裡，看對手會不會撞到</b>。 [[t1|7:44]]</li>
+    <li>短劍同時是對空、又是牽制技，<b>立回會變得很單純</b>。 [[t1|8:55]]</li>
+    <li>再加下中手抽獎（花資源），或站中拳（不花資源）。 [[t1|9:08]]</li>
+    <li>新手階段「立回就一直按短劍」，新手很難插合短劍。 [[b1|53:52]]</li>
+  </ul></div>
+  <div class="card"><h4>對上丟波的角色</h4><ul class="p">
+    <li>太遠沒辦法做事，先慢慢靠近；<b>不用執著要跳</b>，灌輕、中超人拳就非常強。 [[t1|1:37]] [[t1|2:24]]</li>
+    <li>有 SA3：遠距離<b>看到波再按一鍵 SA3</b>都來得及穿過去，不會被假波騙。 [[b1|1:28:57]]</li>
+  </ul></div>
+  <div class="card"><h4>三種對手類型（1400～1600 分）</h4><ul class="p">
+    <li><b>不立回型</b>（Kimberly、Juri、DJ 等速度型）：一定要把他截下來。 [[b2|40:02]]</li>
+    <li><b>認真立回型</b>：只能多遇、多練。 [[b2|40:43]]</li>
+    <li><b>後走立回型（約一半）</b>：有波、要蒐集資源的角色最常見。 [[b2|41:12]]</li>
+  </ul></div>
+  <div class="card"><h4>對付後走型</h4><ul class="p">
+    <li><b>不要亂揮 5HP、6MP</b>，空揮貼臉一定被插合。 [[b2|42:13]]</li>
+    <li>對手後走＝讓出空間，<b>每走一步都賺</b>。走一走、蹲一下、防一下，慢慢推進角落。 [[b2|44:02]]</li>
+    <li>截他的綠衝：<b>5MP</b>（最常用）、2MP 綠衝、2MP 帶重短劍。 [[b2|47:15]]</li>
+    <li>沒耐心就綠衝進去：綠衝 5HP 滑最遠、2LK 打走路；對手會截就用短劍煞車或綠衝蓄力 5HP。<span class="w">怕對手原地跳。</span> [[b2|48:39]]</li>
+  </ul></div>
+  <div class="card"><h4>不會打瑪莉莎的對手</h4><ul class="p">
+    <li>「就當我是一般角色」：正常按 Parry、賽 DI；貼身就下輕或摔，能打一滴是一滴。 [[t2|8:11]]</li>
+  </ul></div>
+</div>
+
+<!-- =============================== THREE-PIECE =============================== -->
+<div class="section-title" id="set">TRES ARMAE</div>
+<h2>瑪莉莎三件套 [[t1|3:31]]</h2>
+<div class="sd">用第一招和第二招讓對手不敢動，再用第三招尻進去，或磨他的動力槽。 [[t1|5:58]]</div>
+<div class="set">
+  <div class="piece"><span class="no">第一招</span><h4>前中拳<small>「尻你一拳」</small></h4><div class="role">喝止對手的動作</div>{{【→中】}}
+    <ul class="p"><li>出招快、距離遠。對手剛好動被打到 Counter，就補連段再壓。 [[t1|3:41]]</li></ul></div>
+  <div class="piece"><span class="no">第二招</span><h4>下中拳<small>「抽獎」｜三件套的靈魂</small></h4><div class="role">吃掉對手的綠衝和沒按好的拳腳</div>{{【↓中】【DP】…}}
+    <ul class="p"><li>放在碰不到的位置，像路克的魔法大手；吃到東西就綠衝取消接連段。 [[t1|4:23]]</li></ul></div>
+  <div class="piece"><span class="no">第三招</span><h4>集氣站重拳<small>「立回神器」</small></h4><div class="role">對手不敢動時尻進去、磨動力槽</div>{{【重(按住)】}}
+    <ul class="p"><li>被擋也有利，對手亂動就用站中拳打他；舊版第三招是前重腳綠衝。 [[t1|5:26]] [[t1|5:37]]</li></ul></div>
+</div>
+
+<!-- =============================== ANTI-AIR =============================== -->
+<div class="section-title" id="aa">CONTRA SALTUM</div>
+<h2>對空</h2>
+<div class="sd">瑪莉莎沒有對空無敵、發生又快的升龍，依需求選一種。 [[t1|8:18]] [[t1|11:12]]</div>
+<div class="tw"><table>
+  <tr><th>方法</th><th>按法</th><th>什麼時候用</th><th>說明</th></tr>
+  <tr><td><b>短劍</b></td><td>{{【SP】}}</td><td>新手先學、想穩定</td><td>看到跳就按住蓄著，聽到打在護甲上就放開；對手空跳落地，你放得夠早他還是會被打。<span class="w">怕兩段跳攻、空跳摔、凹。</span> [[b1|56:43]] [[t1|8:36]]</td></tr>
+  <tr><td><b>空對空</b></td><td>跳＋{{【中】}}</td><td>想送角落、放倒再壓</td><td>白鴿推薦，打到 +32；要特別等一下。 [[b1|58:29]] [[t1|10:20]]</td></tr>
+  <tr><td><b>OD 反轉拳</b></td><td>{{【↓↙←輕＋中】}}</td><td>想打死他</td><td>對空無敵但 16 幀偏慢，要有在等跳；有資源一套可能 5000。 [[b1|59:05]] [[t1|10:31]]</td></tr>
+  <tr><td><b>下重拳</b></td><td>{{【↓重】}}</td><td>想簡單、穩</td><td>最通用，打到可以過去壓。 [[b1|59:49]] [[t1|11:04]]</td></tr>
+  <tr><td><b>SA2</b></td><td>一鍵超必殺</td><td>最後一點血</td><td>任何情況看到跳都收得到，2400。 [[b1|1:28:03]]</td></tr>
+</table></div>
+<div class="cards" style="margin-top:12px"><div class="card"><h4>對手是隆</h4><ul class="p"><li>十個隆九個愛跳，而且有空中兩段的攻擊，短劍對空會被破，<b>盡量用空對空</b>。 [[b2|56:08]]</li></ul></div></div>
+
+<!-- =============================== DEFENSE =============================== -->
+<div class="section-title" id="defense">DEFENSIO</div>
+<h2>防守：反 DI、截綠衝、起身</h2>
+<div class="cards">
+  <div class="card"><h4>反 DI</h4><ul class="p">
+    <li>訓練場練 DI 沒意義。實戰反不回來，是因為<b>太愛揮不能取消的拳腳</b>（站中腳、前中拳）。 [[b1|1:00:28]]</li>
+    <li>發現對手愛亂按 DI，就收斂這些拳腳，改用可取消的（TC 兩下）；短劍偶爾<b>蓄滿</b>；OD 超人拳也能破 DI。 [[b1|1:02:00]]</li>
+    <li>DI 打中對手 → 重 Auto，3000。 [[b1|52:45]]</li>
+  </ul></div>
+  <div class="card"><h4>截綠衝</h4><ul class="p">
+    <li>不是每次都要截，而是<b>知道他要綠衝時，一定要截下來</b>。 [[b1|55:28]]</li>
+    <li>新手用<b>站中拳</b>：揮兩下按 SP。 [[b1|56:16]]</li>
+    <li>進階用下中拳（帶綠衝或重短劍）、5MP（比 2MP 快 1 幀）。 [[b1|36:00]] [[b2|47:51]]</li>
+  </ul></div>
+  <div class="card"><h4>起身被壓</h4><ul class="p">
+    <li>瑪莉莎<b>怕摔</b>：後衝慢、起身能凹的 OD 短劍、OD 安全帽都會被摔。被壓時先擋。 [[b1|13:45]]</li>
+    <li><b>S3：SA1 可以凹摔了</b>，起身多一個不怕摔的選項；能手轉就手轉，傷害高很多。 [[b2|6:25]]</li>
+    <li>擋住對手凹（升龍等）→ 重 Auto，3200。 [[b1|53:04]]</li>
+  </ul></div>
+</div>
+
+<!-- =============================== CORNER =============================== -->
+<div class="section-title" id="corner">ANGULUS</div>
+<h2>角落進攻：Loop 摔 [[b2|14:28]]</h2>
+<div class="sd">白鴿現在最主要的進攻手段：「以前說不用常用，現在發現非常強，要盡量練起來。」</div>
+<div class="cards">
+  <div class="card"><h4>基本功</h4><ul class="p">
+    <li>綠衝摔只有 2 幀窗口（綠衝數字 21 或 22 才壓得住）。前提是<b>壓到對手點不出來</b>。 [[b2|14:42]]</li>
+    <li>連續摔第二次通常沒問題，高機率摔到三次。 [[b2|25:16]]</li>
+    <li>注意鬥氣會越摔越少，偶爾混「5HP 打完再摔」回氣，但不要每次都 5HP。 [[b2|24:28]]</li>
+  </ul></div>
+  <div class="card"><h4>對手想抖：兩招克全部 [[b2|16:02]]</h4><ul class="p">
+    <li><b>① 綠衝最速 5HP</b>：角落 +8 接後重拳，一套將近 4000＋安全跳，克後衝、跳、解摔。</li>
+    <li><b>② 綠衝 2LP 煞車</b>：-3 不會被點，對手解摔、凹、DI、前跳都被你確反。 [[b2|17:17]]</li>
+    <li>摔到 Counter＝對手已經在亂動，下次選<b>煞車防凹</b>最好。 [[b2|23:16]]</li>
+  </ul></div>
+  <div class="card"><h4>角落壓制其他選項</h4><ul class="p">
+    <li>用短劍去尻他、集氣站重手、前重腳。 [[t2|0:58]]</li>
+    <li>對手不敢亂動時，塞一個<b>蓄力前重腳 → OD 超人拳</b>，花兩格打掉他兩格。 [[b2|31:42]]</li>
+  </ul></div>
+</div>
+
+<!-- =============================== RANK =============================== -->
+<div class="section-title" id="rank">GRADUS</div>
+<h2>各段位要練什麼 [[b1|50:00]]</h2>
+<div class="sd">白鴿從零開始，五六天上白金、S1 結束前上大師的路線。</div>
+<div class="ladder">
+  <div class="rung"><div class="rk">Rookie → 金牌<small>「基本上什麼都不用練」</small></div><ul class="p">
+    <li>貼臉輕 Auto、中距離中 Auto 兩下接 SP；重 Auto 只在 DI 打中、防到凹時用；立回一直按短劍。</li>
+    <li>防守練三件事：<b>對空、反 DI、截綠衝</b>。 [[b1|55:28]]</li></ul></div>
+  <div class="rung"><div class="rk">金牌 → 白金<small>打到人要把回饋打滿</small></div><ul class="p">
+    <li>中 Auto 改成<b>確認打到 → OD 反轉拳</b>，後面接追擊。 [[b1|1:03:24]]</li>
+    <li>被擋的短劍會被破解：對手 DI → 蓄滿短劍；有無敵技 → OD 短劍或綠衝 2LP 煞車；再混指令投、前中拳＋中短劍。 [[b1|1:07:22]]</li></ul></div>
+  <div class="rung"><div class="rk">白金 → 鑽石<small>安全跳壓制做到最強</small></div><ul class="p">
+    <li><b>安全跳連段一定要會</b>。安全跳後：打到接後重拳；沒打到可以前走摔、最速指令投、延遲站中拳打亂動。 [[b1|1:12:50]]</li></ul></div>
+  <div class="rung"><div class="rk">鑽石 → 大師<small>Set、斬殺、看 Replay</small></div><ul class="p">
+    <li>反轉拳後的<b>指令投壓起身 Set</b>：開場第一次中拳摸到人就做一次，讓對手知道你會投。 [[b1|1:18:02]]</li>
+    <li>練防凹摔；每次斬殺都要把握；<b>看自己的 Replay</b>，分析每次挨打的原因。 [[b1|1:25:13]]</li></ul></div>
+</div>
+
+<!-- =============================== S3 =============================== -->
+<div class="section-title" id="s3">MUTATIONES</div>
+<h2>S3 改版重點</h2>
+<div class="sd">白鴿認為整體是加強：火力更強，也更容易斬殺。</div>
+<div class="cards">
+  <div class="card"><h4>拳腳</h4><ul class="p">
+    <li>輕拳可以正常連點。 [[b2|0:22]]</li>
+    <li>綠衝 2LK +6，Counter +8。 [[b2|2:08]]</li>
+    <li>空中兩種拳腳都能出：空對空不按 Auto，其他按 Auto。 [[b2|5:18]]</li>
+  </ul></div>
+  <div class="card"><h4>安全跳變多</h4><ul class="p">
+    <li><b>5HP TC 打完 +42</b>：很靠近角落用後重拳蓄力→輕超人拳；稍近角落用 5HP 蓄力 TC；遠的用綠衝→中超人拳。 [[b2|7:36]]</li>
+  </ul></div>
+  <div class="card"><h4>斬殺更容易</h4><ul class="p">
+    <li><b>SA1 可以凹摔</b>。 [[b2|6:25]]</li>
+    <li><b>下重拳可取消 SA</b>，重點是 SA1 可以蓄滿：對手過中線、站中拳打到就能做 4000 斬殺。 [[b2|10:55]]</li>
+  </ul></div>
+</div>
+
+<!-- =============================== SITUATIONS =============================== -->
+<div class="section-title" id="sits">RESPONSA</div>
+<h2>狀況解法</h2>
+<div class="sd">遇到這種情況，就這樣做。</div>
+<div class="tw"><table id="sits"></table></div>
+
+<!-- =============================== MATCHUPS =============================== -->
+<div class="section-title" id="mu">ADVERSARII</div>
+<h2>常遇到的對手</h2>
+<div class="tw"><table>
+  <tr><th>對手</th><th>對策／感想</th></tr>
+  <tr><td><b>Kimberly</b></td><td>衝衝型，摸到你一下就黏著打，「自求多福」。 [[b2|54:58]]</td></tr>
+  <tr><td><b>Juri</b></td><td>瞎衝型或後退型。 [[b2|55:14]]</td></tr>
+  <tr><td><b>DJ</b></td><td>蹲著不動、後走，或一直綠衝；一直綠衝的話很多時候知道也截不到。 [[b2|55:23]]</td></tr>
+  <tr><td><b>Cammy</b></td><td>後走型注意空插、螺旋箭；蹲著防住螺旋箭基本上都能確反，不要離她太遠。 [[b2|55:43]]</td></tr>
+  <tr><td><b>隆</b></td><td>超愛跳，有空中兩段攻擊會破短劍，用空對空。 [[b2|56:08]]</td></tr>
+  <tr><td><b>肯</b></td><td>龍尾腳、發波；丟波就用輕超人拳抓。 [[b2|57:12]] [[t2|1:59]]</td></tr>
+  <tr><td><b>達爾錫</b></td><td>極度痛苦。遠遠等插合，插合後綠衝 5HP；或很有耐心慢慢接近；可空架安全帽騙 Counter。 [[b2|57:26]]；當一般角色打，正常 Parry、賽 DI。 [[t2|8:11]]</td></tr>
+  <tr><td><b>Ed</b></td><td>中距離控制太強，立回很痛苦。 [[b2|59:17]]</td></tr>
+</table></div>
+
+<!-- =============================== PRACTICE =============================== -->
+<div class="section-title" id="practice">EXERCITATIO</div>
+<h2>訓練模式怎麼測</h2>
+<ol class="steps">
+  <li><div><b>打開幀數表</b>：看每招的出招速度和空檔。</div></li>
+  <li><div><b>看連段數字</b>：「2 HIT、3 HIT」一直往上加才是真的連上。</div></li>
+  <li><div><b>假人設成「第一下之後防禦」</b>：後面被擋就代表中間有空檔。</div></li>
+  <li><div><b>打開按鍵顯示</b>：確認方向有沒有轉對、Auto 有沒有放開。</div></li>
+  <li><div><b>接不上就先換更快的招</b>，接上了再往後加。</div></li>
+  <li><div><b>看自己的 Replay</b>：挨打最多的那一局去找原因；Replay 可以切進角色操作，試試怎麼突破。 [[b1|1:25:13]]</div></li>
+</ol>
+
+<footer>
+  <p>資料來源：</p>
+  <ul>
+    <li>白鴿〈<a href="https://youtu.be/-KQ4v3dlrts" target="_blank">現代瑪莉莎 - 新手向詳細教學</a>〉（上集，2024/10）、〈<a href="https://youtu.be/v2ZtYkbMarc" target="_blank">現代瑪莉莎 | 新手向教學2 | S3適用</a>〉（下集，2025/8）</li>
+    <li>野生的淡水人〈<a href="https://youtu.be/XmARlBmKAc4" target="_blank">搞懂瑪莉莎的對局基本觀念！瑪麗莎教學第一集</a>〉（2025/2）、〈<a href="https://youtu.be/f-tSK_1xdU4" target="_blank">瑪莉莎立回神器站重手！三件套實戰示範！第二集</a>〉（2025/3）</li>
+    <li>你提供的連段圖片、反轉拳幀數表、實測結果</li>
+    <li>網路攻略：<a href="https://note.com/nikotarosun/n/nb893441eaca2?hl=en" target="_blank">にこ太郎</a>、<a href="https://note.com/mas2276/n/n71a81d51c073?hl=en" target="_blank">Master 玩家心得</a>、<a href="https://wiki.supercombo.gg/w/Street_Fighter_6/Marisa" target="_blank">SuperCombo Wiki</a></li>
+  </ul>
+  <p>本頁為個人學習用的整理，影片內容版權屬原作者。各資料的完整版：<a href="marisa-modern-combos.html">連段圖解</a>、<a href="marisa-baige-notes.html">白鴿教學整理</a>、<a href="marisa-tamsui-notes.html">淡水人教學整理</a>。</p>
+</footer>
+</div>
+
+<script>
+/* ---------- sources ---------- */
+const SRC = {
+  b1:{cls:'b', name:'白鴿 上', vid:'-KQ4v3dlrts'}, b2:{cls:'b', name:'白鴿 下', vid:'v2ZtYkbMarc'},
+  t1:{cls:'t', name:'淡水人 第1集', vid:'XmARlBmKAc4'}, t2:{cls:'t', name:'淡水人 第2集', vid:'f-tSK_1xdU4'},
+  u:{cls:'u', name:'你提供'}, w:{cls:'w', name:'網路攻略'}
+};
+const secs = s => s.split(':').reduce((a,b)=>a*60+(+b),0);
+function S(key, arg){
+  const s = SRC[key];
+  if (s.vid && arg) return `<a class="src ${s.cls}" href="https://youtu.be/${s.vid}?t=${secs(arg)}" target="_blank">${s.name} ${arg}</a>`;
+  return `<span class="src ${s.cls}">${arg ? s.name+'・'+arg : s.name}</span>`;
+}
+
+/* ---------- notation ---------- */
+const TOKEN = /\([^)]*\)|輕|中|重|SP|DP|DI|SA\d|[↓↙←→↘↗↖↑]|＋|\+|\.|\/|【|】|[^【】()輕中重↓↙←→↘↗↖↑＋+./]+/g;
+function tok(t){
+  if (t[0]==='(') return `<span class="auto">${t}</span>`;
+  if (t==='輕') return '<span class="l">輕</span>'; if (t==='中') return '<span class="m">中</span>'; if (t==='重') return '<span class="h">重</span>';
+  if (t==='SP') return '<span class="sp">SP</span>';
+  if (t==='DP'||t==='DI'||/^SA\d$/.test(t)) return `<span class="sys">${t}</span>`;
+  if (/[↓↙←→↘↗↖↑]/.test(t)) return `<span class="ar">${t}</span>`;
+  if (t==='＋'||t==='+') return '<span class="plus">＋</span>'; if (t==='.') return '<span class="dot">.</span>'; if (t==='/') return '<span class="dot">／</span>';
+  return `<span class="txt">${t}</span>`;
+}
+function N(str, lg){
+  const segs = str.match(/【[^】]*】|[^【]+/g)||[];
+  return `<span class="nota${lg?' lg':''}">${segs.map(s=>{const g=s.startsWith('【'); const b=((g?s.slice(1,-1):s).match(TOKEN)||[]).map(tok).join('');
+    return g?`<span class="seg"><span class="br">【</span>${b}<span class="br">】</span></span>`:`<span class="seg">${b}</span>`;}).join('')}</span>`;
+}
+/* expand [[src|time]] and {{notation}} in the static document */
+const doc = document.getElementById('doc');
+doc.innerHTML = doc.innerHTML
+  .replace(/\[\[(b1|b2|t1|t2|u|w)(?:\|([^\]]+))?\]\]/g, (_,k,a)=>S(k,a))
+  .replace(/\{\{([^}]+)\}\}/g, (_,n)=>N(n));
+const $ = id => document.getElementById(id);
+
+/* ---------- frame bars ---------- */
+const MAXF = 24, WIN = 16;
+$('bars').innerHTML = [['OD 反轉拳',16,1],['中反轉拳',17,0],['重反轉拳',21,0]].map(([n,f,ok])=>
+  `<div class="bar"><span>${n}</span><div class="tr"><div class="f" style="width:${f/MAXF*100}%;background:${ok?'#9ec7a4':'#ff7a6b'}"></div><div class="lim" style="left:${WIN/MAXF*100}%"></div></div><span style="color:${ok?'#9ec7a4':'#ff7a6b'};font-weight:900">${f} 幀 ${ok?'✓ 趕上':'✗ 慢 '+(f-WIN)+' 幀'}</span></div>`).join('');
+
+/* ---------- combos ---------- */
+const B = {easy:'<span class="badge easy">新手OK</span>', pop:'<span class="badge pop">★ 常用</span>', hard:'<span class="badge hard">進階</span>', test:'<span class="badge test">待實測</span>'};
+const GROUPS = [
+  ['Lv1','不用轉指令，先練這些'],
+  ['Lv2','中拳 → OD 反轉拳（中攻擊起手）'],
+  ['Lv3','重攻擊起手 → 重反轉拳（不用鬥氣）'],
+  ['Lv4','綠衝延伸、安全跳'],
+  ['角落','對手背靠牆、斬殺'],
+  ['待實測','從經典攻略改寫，練之前先測']
+];
+const COMBOS = [
+  ['Lv1','自動連段（中）',['easy'],'任何時候','不用','【(Auto按住)中.中.中.中】','Auto 按住，中一直按，遊戲自動打完。對手亂動會自動噴後續，被擋只出兩下。',S('b1','25:52')],
+  ['Lv1','中 Auto ＋ 短劍',['easy','pop'],'中距離，<b>不用確認有沒有打到</b>','不用','【(Auto按住)中.中】【SP】','<b>放開 Auto 再按 SP</b>。打到約 2000；被擋推開 -5 不會被確反。不要一直狂按。',S('b1','51:28')],
+  ['Lv1','重 Auto',['easy'],'<b>DI 打中</b>（3000）或<b>擋住對手凹</b>（3200）','有條時可能自動用','【(Auto按住)重.重.重.重】','立回千萬別按，只在這兩個時機用。',S('b1','52:45')],
+  ['Lv2','中拳 → OD 反轉拳（一鍵）',['easy'],'中拳打中、有 2 格鬥氣','2 格','【(Auto按住)中.中.←SP】','Auto 從頭按到尾。按住 Auto 時 ←SP 會出 OD 反轉拳（照你的幀數表）。<span class="w">請先實測。</span>',S('u')],
+  ['Lv2','中拳 → OD 反轉拳 → 重短劍',['pop'],'沒什麼資源、想搶傷害','2 格','【(Auto按住)中.中】【↓↙←輕＋中.→輕】【↓↘→重】','約 3000。<span class="w">打完幾乎沒有後續壓制。</span>',S('b1','1:05:00')+' '+S('u','圖片')],
+  ['Lv2','中拳 → OD 反轉拳 → 重短劍 → 超必殺',['pop'],'有超必殺條','2 格＋超必殺','【(Auto按住)中.中】【↓↙←輕＋中.→輕】【↓↘→重】【↓↘→↓↘→重】','你給的圖片上的連段。第三燈有 SA3 時，中拳 → OD 反轉拳 → 短劍 → SA3 約 5000（半血）。',S('u','圖片')+' '+S('b1','1:05:57')],
+  ['Lv3','後重拳 → 重反轉拳 → 重短劍',['pop'],'後重拳打中','不用','【←重】【↓↙←重.→輕】【↓↘→重】','重攻擊起手，21 幀的重反轉拳接得上；打中彈地再接重短劍。',S('u')],
+  ['Lv3','蓄力重拳 → 重反轉拳 → 重短劍',['pop'],'蓄力重拳打中','不用','【重(按住)】【↓↙←重.→輕】【↓↘→重】','蓄力重攻擊取消也能接重反轉拳。',S('u')],
+  ['Lv4','安全跳連段 ⭐',['pop'],'反轉拳彈地後、有氣','+1 格','【(Auto按住)中.中】【↓↙←輕＋中.→輕】【DP→→】【←重】【→↓↘重】','反轉拳後<b>最速綠衝 → 最速後重拳 → 取消重超人拳</b>，+42 安全跳。比接重短劍多花一格氣、多 160 傷害，換到最強壓制。<b>上鑽石一定要會。</b>',S('b1','1:05:22')],
+  ['Lv4','後重拳綠衝連段',['pop','hard'],'後重拳打中、有 1 格鬥氣','1 格','【←重】【↓↙←重.→輕】【DP→→】【←重】【→↓↘重】','日本玩家攻略裡的主要連段；後半段「綠衝 → 後重拳 → 重超人拳」跟白鴿的安全跳一樣，打完接安全跳。',S('w')+' '+S('b1','1:05:22')],
+  ['角落','OD 超人拳上牆 → SA1',['pop'],'第一燈有 SA1、對手剩約 4000','2 格＋SA1','【→↓↘輕＋中】【SA1】','OD 超人拳打到對手會滾到牆上彈回來。',S('b1','16:24')],
+  ['角落','S3 角落最大（簡易版）',['hard'],'確反對手凹','全部','【←重(按住)】【→↓↘輕＋中】【←←】【↓重(按住)】【←重(按住)】【DP→→】【←重(按住)】【←重】【→重】【SP】【SA3】','6991。後重拳蓄滿 → OD 超人拳<b>直接上牆</b> → 貼最緊最速後衝 → 下重拳蓄滿 → 後重拳蓄滿 → 綠衝後重拳蓄滿 → 後重拳 → 前重腳 → <b>一鍵短劍</b> → SA3。最後改成中短劍是 7072，但一鍵版成功率高很多。<span class="w">接在反轉拳後面不行。</span>',S('b2','27:29')+' '+S('b2','37:39')],
+  ['角落','S3 角落只用兩格氣',['hard'],'只出得了 OD 超人拳時','2 格＋SA3','【←重(按住)】【→↓↘輕＋中】【←←】【↓重(按住)】【←重(按住)】【↓↘→重】【SA3】','約 6700，接近舊版最大傷害。',S('b2','29:18')],
+  ['角落','S3 下重拳取消 SA1 斬殺',['hard'],'對手過中線、站中拳打到','SA1','【中】…【↓重(按住)】【SA1】','角落的話下重拳先蓄、再綠衝、再蓄一點，4000 以上；打到一半再決定要接哪個 SA。',S('b2','12:12')],
+  ['待實測','靠牆基本',['test'],'對手背靠牆','5 格','【(Auto按住)中.中】【DP】【←重】【→↓↘輕＋中】【↓↘→↓↘→重】','中拳 → 綠衝 → 後重拳 → OD 超人拳 → 超必殺。沒條就改成安全帽指令投。',S('w')],
+  ['待實測','鬥氣衝擊（靠牆）',['test'],'對手背靠牆時 DI 打中','只用 DI','【DI】【←重(按住)】【←重】【↓↙←重.→輕】【←重(按住)】【↓↘→重】','不用額外鬥氣，打完能補回一些鬥氣條。新手直接用重 Auto 就好。',S('w')],
+  ['待實測','蓄力重拳反擊綠衝',['test'],'蓄力重拳打出懲罰反擊','1 格','【重(按住)】【←重】【↓↙←重.→輕】【DP→→】【←重】【→↓↘重】','日本玩家的經典路線，不用超必殺條的大傷害。',S('w')]
+];
+let html='', n=0;
+for (const [g,desc] of GROUPS){
+  html += `<h3><span class="lv">${g}</span>${desc}</h3>`;
+  for (const c of COMBOS.filter(x=>x[0]===g)){
+    n++;
+    html += `<div class="combo${c[2].includes('test')?' test':''}"><div class="hd"><b>${n}. ${c[1]}</b>${c[2].map(x=>B[x]).join('')}${c[7]}<button class="play">▶</button></div>
+      <div class="meta">時機：<b>${c[3]}</b>　<span class="c">鬥氣：${c[4]}</span></div>${N(c[5],true)}<div class="why">${c[6]}</div></div>`;
+  }
+}
+$('combos').innerHTML = html;
+const sleep = ms=>new Promise(r=>setTimeout(r,ms));
+$('combos').addEventListener('click', async e=>{
+  const b=e.target.closest('.play'); if(!b) return;
+  const segs=[...b.closest('.combo').querySelectorAll('.nota .seg')]; b.disabled=true;
+  for (const s of segs){ s.classList.add('lit'); await sleep(700); s.classList.remove('lit'); await sleep(100); }
+  b.disabled=false;
+});
+
+/* ---------- situations ---------- */
+const SITS = [
+  ['對手跳過來','【SP】','SP 短劍打下來；有在等就用空對空。',S('b1','56:43')+' '+S('t1','8:36')],
+  ['對手綠衝過來','【中.中】【SP】','知道他要衝就截：站中拳兩下接 SP，或下中拳帶重短劍。',S('b1','55:28')],
+  ['對手亂按 DI','【SP】','短劍蓄滿有破甲；少揮不能取消的拳腳。DI 失敗他就會被你扛到或撞回來。',S('b1','12:25')+' '+S('t2','2:51')],
+  ['對手一直丟波','【→↓↘輕】','輕或中超人拳抓波，打到前前兩下打摔擇；有 SA3 看到波再按也來得及。',S('t1','1:51')+' '+S('b1','1:28:57')],
+  ['對手中距離下中腳綠衝','【→↓↘輕】','輕超人拳起飛後下段打不到，被擋也不虧。',S('t1','6:22')],
+  ['對手出下段','【↙】','蹲著擋，別按短劍，它擋不住下段。',S('b1','11:58')],
+  ['對手一直擋','【重(按住)】 / 指令投','集氣站重拳削鬥氣；安全帽、指令投讓他怕到想跳。',S('t1','5:37')+' '+S('b1','20:27')],
+  ['對手不敢動、在看你','【重(按住)】','三件套第三招：集氣站重拳尻進去；擋住後他亂動就站中拳。',S('t1','5:05')],
+  ['擋住對手的凹','【(Auto按住)重.重.重.重】','重 Auto，3200；進階用蓄力重拳起手打最大連段。',S('b1','53:04')],
+  ['倒地起來被壓','【↙】 / SA1','先擋；S3 的 SA1 可以凹摔。',S('b2','6:25')],
+  ['對手後走立回','【↙】','不要亂揮；慢慢推進，盯他固定會做的那招，截他綠衝。',S('b2','44:02')],
+  ['對手剩一點血','SA2 / SA3','一鍵 SA2 對空收尾（2400）；中拳 → OD 反轉拳 → 短劍 → SA3 約半血。',S('b1','1:28:03')+' '+S('b1','1:05:57')]
+];
+$('sits').innerHTML = '<tr><th>狀況</th><th>按法</th><th>怎麼做</th><th>誰教的</th></tr>' +
+  SITS.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1].includes('【')?N(s[1]):s[1]}</td><td>${s[2]}</td><td>${s[3]}</td></tr>`).join('');
+</script>
+<script>/* 網站版不附教學筆記：線上時隱藏連到筆記的連結，本機打開照常 */
+if(location.protocol.startsWith("http"))document.querySelectorAll('a[href="marisa-baige-notes.html"],a[href="marisa-tamsui-notes.html"]').forEach(a=>{if(a.closest("nav"))a.remove();else a.replaceWith(a.textContent);});</script>
+</body>
+</html>

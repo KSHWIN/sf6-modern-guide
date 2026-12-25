@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110e">
+<title>免費 18 角色 · 現代操作三板斧與簡易連段｜SF6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+TC:wght@700;900&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone:#14110e; --stone-2:#1d1915; --stone-3:#2a241d;
+    --parch:#efe6d2; --parch-dim:#b9ad94;
+    --gold:#c9a24a; --gold-hi:#f0d38a; --warn:#e0b341; --green:#9ec7a4; --bad:#ff7a6b;
+    --line:rgba(201,162,74,.28);
+    --n-br:#ffcf1a; --n-arrow:#ff4a1c; --n-l:#3fdcff; --n-m:#ffe21a; --n-h:#ff2d2d;
+    --n-auto:#d457ff; --n-sp:#4dffa6; --n-sys:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Serif TC","Songti TC",serif;color:var(--parch);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(163,48,42,.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(201,162,74,.10), transparent 60%),
+      var(--stone);
+    min-height:100vh;line-height:1.7;overflow-x:hidden;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:52px 24px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:20px}
+  .eyebrow{font-family:Cinzel,serif;letter-spacing:.42em;font-size:.78rem;color:var(--gold)}
+  h1{font-weight:900;font-size:clamp(2.1rem,5.4vw,3.8rem);line-height:1.1;margin:.25em 0 .25em}
+  .sub{color:var(--parch-dim);max-width:66ch}
+  .sub b{color:var(--parch)}
+
+  nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;margin-bottom:22px;background:linear-gradient(var(--stone) 80%,transparent)}
+  nav a{font-size:.82rem;font-weight:600;color:var(--parch);text-decoration:none;border:1px solid var(--line);padding:.22em .85em;border-radius:999px;background:var(--stone);transition:.2s}
+  nav a:hover{border-color:var(--gold);color:var(--gold-hi)}
+  nav a.sys{border-color:var(--gold);color:var(--gold-hi)}
+
+  .caveat{display:flex;gap:14px;background:linear-gradient(90deg,rgba(224,179,65,.12),transparent);border-left:3px solid var(--warn);padding:14px 18px;margin-bottom:18px;font-size:.92rem}
+  .caveat b{color:var(--warn)}
+  .caveat.red{background:linear-gradient(90deg,rgba(255,122,107,.12),transparent);border-left-color:var(--bad)}
+  .caveat.red b{color:var(--bad)}
+
+  .section-title{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--gold);font-size:.85rem;margin:56px 0 6px;display:flex;align-items:center;gap:14px;scroll-margin-top:70px}
+  .section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .section-h{font-size:2rem;font-weight:900;margin-bottom:6px}
+  .section-d{color:var(--parch-dim);margin-bottom:22px;font-size:.95rem}
+  .section-d b{color:var(--parch)}
+
+  /* notation */
+  .nota{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;font-size:1.4rem;line-height:1.55;
+    background:linear-gradient(180deg,#0d0b0a,#1b1512);border:1px solid rgba(255,207,26,.25);border-radius:6px;
+    padding:10px 14px;display:flex;flex-wrap:wrap;row-gap:4px}
+  .nota span{paint-order:stroke fill;-webkit-text-stroke:5px #000;text-shadow:0 2px 0 #000}
+  .nota .seg{display:inline-flex;align-items:center;flex-wrap:nowrap;border-radius:6px;padding:0 1px;transition:background .2s, box-shadow .2s;-webkit-text-stroke:0}
+  .nota .seg.lit{background:rgba(255,207,26,.22);box-shadow:0 0 0 2px var(--n-br),0 0 22px rgba(255,207,26,.45)}
+  .nota .br{color:var(--n-br)} .nota .ar{color:var(--n-arrow)}
+  .nota .l{color:var(--n-l)} .nota .m{color:var(--n-m)} .nota .h{color:var(--n-h)}
+  .nota .auto{color:var(--n-auto);font-size:.8em} .nota .sp{color:var(--n-sp)} .nota .sys{color:var(--n-sys)}
+  .nota .plus{color:var(--n-br)} .nota .dot{color:#fff} .nota .txt{color:#fff;font-size:.8em}
+  .nota.sm{font-size:1.05rem;padding:4px 9px;display:inline-flex;border-radius:5px}
+  .nota.sm span{-webkit-text-stroke:4px #000}
+
+  /* common rules */
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}
+  .rl{background:var(--stone-2);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .rl h4{font-size:1rem;font-weight:900}
+  .rl p{font-size:.86rem;color:var(--parch-dim)} .rl p b{color:var(--parch)} .rl p .w{color:var(--warn)}
+
+  /* roster index */
+  .index{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .ix{display:block;text-decoration:none;color:var(--parch);background:var(--stone-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;transition:.2s}
+  .ix:hover{border-color:var(--gold)}
+  .ix b{display:block;font-size:1.05rem}
+  .ix small{color:var(--parch-dim);font-size:.75rem}
+  .ix .flag{color:var(--bad);font-size:.72rem;font-weight:900;display:block}
+  .igroup{margin:14px 0 6px;font-size:.85rem;color:var(--gold-hi);font-weight:900}
+
+  /* character */
+  .char{margin-top:70px;scroll-margin-top:60px;border-top:1px solid var(--gold);padding-top:22px}
+  .char-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-bottom:6px}
+  .char-head h2{font-size:2.3rem;font-weight:900;line-height:1.1}
+  .char-head .en{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.2em;font-size:.9rem}
+  .char-head .type{font-size:.78rem;font-weight:900;border:1px solid var(--gold);color:var(--gold-hi);padding:.1em .8em;border-radius:999px}
+  .char .lead{color:var(--parch-dim);font-size:.95rem;margin-bottom:14px}
+  .char .lead b{color:var(--parch)}
+  .char h3{font-size:1.15rem;font-weight:900;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+  .char h3::before{content:"";width:6px;height:1.1em;background:var(--gold);border-radius:2px}
+
+  .axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .ax{display:grid;grid-template-columns:auto 1fr;gap:12px;background:linear-gradient(135deg,rgba(201,162,74,.12),rgba(201,162,74,.02));border:1px solid var(--gold);border-radius:8px;padding:14px 16px}
+  .ax .no{font-family:Cinzel,serif;font-weight:900;font-size:1.9rem;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--gold-hi);min-width:1.1em;text-align:center}
+  .ax h4{font-size:1.02rem;font-weight:900;margin-bottom:6px}
+  .ax p{font-size:.85rem;color:var(--parch-dim);margin-top:6px} .ax p b{color:var(--parch)}
+
+  .sptable{width:100%;border-collapse:collapse;font-size:.86rem}
+  .sptable th{font-weight:900;text-align:left;color:var(--gold-hi);border-bottom:1px solid var(--gold);padding:7px 10px;white-space:nowrap}
+  .sptable td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:middle}
+  .sptable td:first-child{white-space:nowrap}
+  .sptable td b{color:var(--parch)}
+  .sptable .w{color:var(--warn)}
+  .tablewrap{overflow-x:auto;background:var(--stone-2);border:1px solid var(--line);border-radius:8px;padding:4px 12px 8px}
+
+  .combo{background:linear-gradient(180deg,var(--stone-2),var(--stone));border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-bottom:12px}
+  .combo.untested{border-style:dashed;opacity:.93}
+  .combo-head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-bottom:10px}
+  .numeral{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:1.6rem;line-height:1;color:var(--gold);min-width:1.4em;text-align:center}
+  .combo h4{font-size:1.08rem;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .badge{font-size:.7rem;font-weight:900;padding:.12em .7em;border-radius:999px;white-space:nowrap}
+  .badge.easy{background:rgba(158,199,164,.18);color:var(--green);border:1px solid var(--green)}
+  .badge.pop{background:rgba(240,211,138,.16);color:var(--gold-hi);border:1px solid var(--gold-hi)}
+  .badge.hard{background:rgba(232,130,107,.14);color:#e8826b;border:1px solid #e8826b}
+  .badge.test{background:rgba(224,179,65,.12);color:var(--warn);border:1px dashed var(--warn)}
+  .cost{font-size:.8rem;color:#7fb3d6}
+  .play{font:inherit;font-weight:600;font-size:.82rem;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.4em 1em;border-radius:3px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .play:hover{background:var(--gold);color:var(--stone)}
+  .play:disabled{opacity:.4;cursor:default;background:transparent;color:var(--gold)}
+  .note{margin-top:10px;font-size:.87rem;color:var(--parch-dim)}
+  .note b{color:var(--parch)} .note .w{color:var(--warn)}
+
+  .patch{margin-top:14px;font-size:.84rem;background:rgba(255,122,107,.07);border-left:3px solid var(--bad);padding:10px 14px;border-radius:0 6px 6px 0;color:var(--parch-dim)}
+  .patch b{color:var(--bad)}
+  .patch li{margin-left:1.1em}
+  .src{margin-top:10px;font-size:.76rem;color:var(--parch-dim)}
+  .src a{color:var(--gold)}
+  .link-out{display:inline-block;margin-top:8px;font-weight:900;color:var(--gold-hi);text-decoration:none;border:1px solid var(--gold-hi);padding:.3em 1em;border-radius:999px;font-size:.85rem}
+
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .leg{background:var(--stone-2);border:1px solid var(--line);padding:12px;border-radius:5px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .leg p{font-size:.84rem;color:var(--parch-dim)} .leg p b{color:var(--parch)}
+
+  footer{border-top:1px solid var(--line);padding-top:20px;margin-top:60px;font-size:.8rem;color:var(--parch-dim)}
+  footer a{color:var(--gold)} footer li{margin-left:1.2em}
+
+  .totop{position:fixed;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;width:40px;height:40px;border-radius:50%;
+    background:var(--gold);color:var(--stone);font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+  .totop.show{opacity:.85;pointer-events:auto}
+
+  @media (max-width:760px){
+    .wrap{padding:26px 12px 80px}
+    h1{font-size:1.9rem}
+    .sub{font-size:.92rem}
+    /* 角色列：單行橫滑，不佔半個螢幕 */
+    nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -12px 18px;padding:8px 12px}
+    nav::-webkit-scrollbar{display:none}
+    nav a{flex:0 0 auto;font-size:.88rem;padding:.45em 1.05em}
+    .caveat{font-size:.86rem;padding:12px 12px;gap:10px}
+    .section-title{margin-top:40px}
+    .section-h{font-size:1.5rem}
+    .rules,.axes,.legend{grid-template-columns:1fr}
+    .index{grid-template-columns:repeat(3,1fr);gap:8px}
+    .ix{padding:9px 8px} .ix b{font-size:.98rem} .ix small{font-size:.68rem}
+    .char{margin-top:46px}
+    .char-head h2{font-size:1.85rem}
+    .ax{padding:12px}
+    /* 一鍵必殺表：手機改成一招一張卡 */
+    .tablewrap{padding:2px 12px}
+    .sptable tr:first-child{display:none}
+    .sptable tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+    .sptable tr:last-child{border-bottom:none}
+    .sptable td{display:block;border:none;padding:2px 0}
+    .sptable td:first-child{white-space:normal;margin-bottom:4px}
+    .combo{padding:12px 10px}
+    .combo-head{grid-template-columns:auto 1fr;gap:10px}
+    .combo-head .play{grid-column:1/-1;justify-self:stretch;padding:.6em 1em;font-size:.9rem}
+    .nota{font-size:1.12rem;padding:8px}
+    .nota.sm{font-size:1rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">STREET FIGHTER 6 · MODERN CONTROLS · FREE ROSTER</div>
+    <h1>免費 18 角色<br>現代操作三板斧＋簡易連段</h1>
+    <p class="sub">每隻角色先看<b>「三板斧」</b>（新手段位最好用的 3 個招），再看<b>一鍵必殺</b>和<b>簡易連段</b>。連段從最簡單的輔助連段排到要用鬥氣的。資料整理到 <b>2026/12/17 改版</b>。</p>
+  </header>
+
+  <nav id="nav">
+    <a href="#common" class="sys">共通規則</a>
+    <a href="#legend" class="sys">怎麼看按法</a>
+  </nav>
+
+  <div class="caveat">
+    <span>⚠</span>
+    <div><b>箭頭以角色面向右邊為準</b>，站在右邊時左右相反。<br>
+    這頁是從網路攻略整理的（日文攻略站、SuperCombo、台灣與中國社群），<b>大多數連段沒有在遊戲裡實測過</b>。標「待實測」的是從經典操作改寫，或來源互相矛盾的，練之前先在訓練模式確認。</div>
+  </div>
+  <div class="caveat red">
+    <span>⚠</span>
+    <div><b>這幾隻的舊教學已經過時：</b><br>
+    ・<b>肯</b>：2026/12/17 改版重做現代按法，<b>SP 變成迅雷腳、↓SP 才是波動拳</b>，輔助連段也換了。<br>
+    ・<b>瑪莉莎、JP、達爾錫</b>：2026/08/03 改版把 SP 的方向重新分配，這之前的影片和攻略按法對不上。</div>
+  </div>
+
+  <!-- ================= INDEX ================= -->
+  <div class="section-title" id="index">INDEX</div>
+  <div class="section-h">角色目錄</div>
+  <div class="section-d">依打法分類。前一題提到的新手推薦是<b>肯、路克、古烈</b>，再來是隆、瑪莉莎、莉莉、本田、瑪濃、桑吉爾夫。</div>
+  <div id="index-list"></div>
+
+  <!-- ================= COMMON ================= -->
+  <div class="section-title" id="common">COMMUNIA</div>
+  <div class="section-h">現代操作共通規則</div>
+  <div class="section-d">每隻角色都適用。<b>最常見的錯誤是第 2 條</b>：還按著 Auto 就按 SP，結果變成 OD，白白用掉 2 格鬥氣。</div>
+  <div class="rules" id="rules"></div>
+
+  <!-- ================= LEGEND ================= -->
+  <div class="section-title" id="legend">LEGENDA</div>
+  <div class="section-h">怎麼看按法</div>
+  <div class="section-d">和瑪莉莎頁一樣：一個【 】是一段，打中後馬上接下一段。</div>
+  <div class="legend" id="legendlist"></div>
+
+  <!-- ================= CHARACTERS ================= -->
+  <main id="chars"></main>
+
+  <footer>
+    <p>主要資料來源（非官方，請以遊戲內招式表與幀數表為準）：</p>
+    <ul>
+      <li><a href="https://www.eventhubs.com/news/2026/dec/16/street-fighter-6-patch-notes/">EventHubs：2026/12/17 改版內容</a>　／　<a href="https://dood.gg/en/street-fighter-6/patch-notes/">dood.gg 改版轉載（含 2026/08/03）</a>　／　<a href="https://www.ptt.cc/bbs/C_Chat/M.1785722615.A.76C.html">PTT 2026/08/03 改版翻譯</a></li>
+      <li><a href="https://kamigame.jp/streetfighter6/">神ゲー攻略（kamigame）</a>　／　<a href="https://gameranbu.jp/streetfighter6/">ゲーマ部（gameranbu）</a>　／　<a href="https://wiki.supercombo.gg/w/Street_Fighter_6">SuperCombo Wiki</a>　／　<a href="https://scrapbox.io/1cc/">scrapbox 1cc（繁中招式名）</a></li>
+      <li>各角色的出處列在該角色區塊最下面。招式中文名大多照台灣社群寫法，可能和官方繁中版不同。</li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+/* ================= notation renderer (same as marisa pages) ================= */
+const TOKEN = /\([^)]*\)|輕|中|重|SP|DP|DI|[↓↙←→↘↗↖↑]|＋|\+|\.|\/|【|】|[^【】()輕中重↓↙←→↘↗↖↑＋+./]+/g;
+function tok(t){
+  if (t[0]==='(') return `<span class="auto">${t}</span>`;
+  if (t==='輕') return '<span class="l">輕</span>';
+  if (t==='中') return '<span class="m">中</span>';
+  if (t==='重') return '<span class="h">重</span>';
+  if (t==='SP') return '<span class="sp">SP</span>';
+  if (t==='DP'||t==='DI') return `<span class="sys">${t}</span>`;
+  if (/[↓↙←→↘↗↖↑]/.test(t)) return `<span class="ar">${t}</span>`;
+  if (t==='＋'||t==='+') return '<span class="plus">＋</span>';
+  if (t==='.') return '<span class="dot">.</span>';
+  if (t==='/') return '<span class="dot">／</span>';
+  return `<span class="txt">${t}</span>`;
+}
+function nota(str, small){
+  const segs = str.match(/【[^】]*】|[^【]+/g) || [];
+  const html = segs.map(s=>{
+    const isSeg = s.startsWith('【');
+    const body = ((isSeg ? s.slice(1,-1) : s).match(TOKEN)||[]).map(tok).join('');
+    return isSeg ? `<span class="seg"><span class="br">【</span>${body}<span class="br">】</span></span>` : `<span class="seg">${body}</span>`;
+  }).join('');
+  return `<div class="nota${small?' sm':''}">${html}</div>`;
+}
+const $ = id => document.getElementById(id);
+
+/* ================= COMMON RULES ================= */
+const RULES = [
+  ['一鍵必殺傷害打八折', '【SP】 / 【→SP】', '用 SP 出的必殺技<b>傷害約 80%</b>。自己轉指令（例如【↓↘→重】）是全額。輔助連段裡自動出的必殺技不打折。'],
+  ['按住 Auto＋SP＝OD 版', '【(Auto按住)SP】', '會用掉 <b>2 格鬥氣</b>。<span class="w">輔助連段打完還按著 Auto 就按 SP，出來的是 OD。</span>想出普通版要<b>先放開 Auto</b>。'],
+  ['超必殺技', '【SP＋重】 / 【←SP＋重】 / 【↓SP＋重】', '<b>SP＋重＝SA1、←SP＋重＝SA2、↓SP＋重＝SA3</b>。血量 25% 以下時 SA3 變成 Critical Art。<span class="w">古烈例外，看古烈那段。</span>'],
+  ['輔助連段會自己花資源', '【(Auto按住)中.中.中】', '按住 Auto 連打。<b>中、重的輔助連段常會自動用 OD 和超必殺</b>。資源不夠時會自動改走短的版本。只想省資源就用<b>輔助輕</b>。'],
+  ['摔、招架、鬥氣衝擊', '【輕＋中】 / 【DP】 / 【DI】', '摔是輕＋中（←輕＋中往後摔）。招架、鬥氣衝擊都有專用鍵。'],
+  ['綠衝要幾格？', '【DP→→】', '<b>按住 DP 再前前＝1 格</b>。拳腳打中或被擋後按 DP 取消衝出去＝<b>3 格</b>。下面寫「3 格」的連段就是這種。'],
+  ['方向＋SP 選強度（2026/08 新增）', '【↙SP】 / 【↓SP】 / 【↘SP】', '部分角色的 ↓SP 招可以用 ↙／↓／↘ 選輕中重。<span class="w">哪個方向對哪個強度，各角色請自己按一次確認。</span>']
+];
+$('rules').innerHTML = RULES.map(r=>`<div class="rl"><h4>${r[0]}</h4>${nota(r[1],true)}<p>${r[2]}</p></div>`).join('');
+
+/* ================= LEGEND ================= */
+const LEGEND = [
+  ['【輕】【中】【重】', '<b>輕、中、重</b>攻擊鍵。'],
+  ['【SP】', '<b>必殺技鍵</b>，按一下直接出招（傷害少約兩成）。'],
+  ['【↓↘→重】', '方向<b>依序按一遍</b>，最後按攻擊鍵。'],
+  ['【中.中】', '<b>「.」＝接著再按</b>，同一段裡連著按。'],
+  ['【(Auto按住)中.中】', '紫色括號是<b>要按住的東西</b>。'],
+  ['【←(蓄)SP】', '<b>蓄力</b>：先按住 ← 一下子，再按 SP。'],
+  ['【SP＋重】', '<b>＋＝同時按</b>。'],
+  ['【DP→→】', '按 DP 再前前，<b>綠衝</b>過去。']
+];
+$('legendlist').innerHTML = LEGEND.map(l=>`<div class="leg">${nota(l[0],true)}<p>${l[1]}</p></div>`).join('');
+
+/* ================= CHARACTER DATA =================
+   axes:  [標題, 按法, 說明]
+   sp:    [按法, 招式, 說明]
+   combos:{t, b:[easy|pop|hard|test], cost, n, note}
+*/
+const CHARS = [
+/* ---------- 波動系 ---------- */
+{id:'ken', name:'肯', en:'KEN', group:'波動系', type:'攻擊型', flag:'12/17 重做',
+ lead:'衝上去打的角色，招式直覺。<b>現代操作在 2026/12/17 被重做</b>，以前的現代肯教學按法都不對了。',
+ axes:[
+  ['昇龍拳對空','【→SP】','對手一跳就按。'],
+  ['下中腳 → 迅雷腳','【↓中】【SP】','中距離戳，打中就接。12/17 後 <b>SP 是迅雷腳</b>。'],
+  ['確反用輔助重','【(Auto按住)重.重.重】','擋住大招後打這個。有 3 格超必殺會自動放 SA3。']],
+ sp:[
+  ['【SP】','中迅雷腳 Jinrai Kick','<b>12/17 起</b>。以前是波動拳。'],
+  ['【↓SP】','波動拳 Hadoken','<b>12/17 起</b>。↙／↓／↘ 可改強度，對應待確認。'],
+  ['【→SP】','昇龍拳 Shoryuken','一鍵出中版。強版要自己轉。'],
+  ['【←SP】','龍尾腳 Dragonlash','<span class="w">推測，待確認。</span>'],
+  ['【↓↙←輕】等','龍捲旋風腳 Tatsumaki','只能自己轉。']],
+ combos:[
+  {t:'輔助重（12/17 新版）', b:['easy','pop'], cost:'有 3 格超必殺會自動用', n:'【(Auto按住)重.重.重】', note:'站重拳 → 中迅雷腳 → SA3。超必殺不夠時改收風鐮腳。'},
+  {t:'輔助輕', b:['easy','test'], cost:'不用', n:'【(Auto按住)輕.輕.輕】', note:'站輕腳 → 輕迅雷腳 → 風鐮腳（約 1050）。<span class="w">這是改版前的資料，12/17 沒列到它，請確認還一樣。</span>'},
+  {t:'下中腳 → 迅雷腳', b:['test'], cost:'不用', n:'【↓中】【SP】', note:'迅雷腳之後的追加要按什麼還沒確認。<span class="w">舊教學寫的 ↓SP 現在是波動拳。</span>'},
+  {t:'綠衝輔助重', b:['hard','test'], cost:'3 格', n:'【↓中】【DP→→】【(Auto按住)重.重.重】', note:'下中腳打中後按 DP 衝過去再打輔助重。距離穩不穩待確認。'}],
+ patch:['<b>2026/12/17</b>：現代按法和輔助連段重做（見上）。從迅雷腳接 SA3 慢 2 幀。','2026/08/03：下中拳打中 +5。'],
+ src:[['EventHubs 12/17 改版','https://www.eventhubs.com/news/2026/dec/16/street-fighter-6-patch-notes/'],['AUTOMATON 08/03','https://automaton-media.com/articles/newsjp/20260803-458029/']]},
+
+{id:'luke', name:'路克', en:'LUKE', group:'波動系', type:'全能型',
+ lead:'速度和重量都在中間，最適合拿來學基本功。<b>SP＋重（SA1）是 6 幀起身無敵反擊</b>，被壓時的保命招。',
+ axes:[
+  ['沙暴牽制','【SP】','中距離丟波，逼對手跳或擋。'],
+  ['下中腳戳 + 綠衝','【↓中】','打中且有鬥氣就衝上去。'],
+  ['升龍對空','【→SP】','對手跳過來就按。<b>正上方的跳入改用 ↓重</b>。被壓起身用【SP＋重】反擊。']],
+ sp:[
+  ['【SP】','沙暴 Sand Blast','一鍵都是中版。'],
+  ['【→SP】','升龍上勾拳 Rising Uppercut','<span class="w">輔助連段後還按著 Auto 按 →SP 會變 OD，扣 2 格。</span>'],
+  ['【↓SP】','復仇者 Avenger','往前衝，可派生。'],
+  ['【←SP】','閃光拳 Flash Knuckle','可以按住蓄力，發光再放更痛。'],
+  ['【SP＋重】','SA1 火神爆破','6 幀，打擊和摔都無敵。']],
+ combos:[
+  {t:'輔助輕 → 升龍', b:['easy','pop'], cost:'不用', n:'【(Auto按住)輕.輕】【→SP】', note:'按住 Auto 打兩下輕，<b>放開 Auto 再按 →SP</b>。'},
+  {t:'輔助重', b:['easy'], cost:'會自動用 OD 和 SA3', n:'【(Auto按住)重.重.重】', note:'遠重拳 → OD 沙暴 → SA3，約 4000。沒資源時改收中沙暴。'},
+  {t:'中 → 下重 → 閃光拳', b:['pop'], cost:'不用', n:'【(Auto按住)中】【↓重】【←SP(按住)】', note:'不用資源、傷害較高。閃光拳<b>按住到發光才放</b>。Auto 只在第一下按住。'},
+  {t:'招架綠衝起手', b:['test'], cost:'1 格', n:'【DP→→】【(Auto按住)中】【↓重】【←SP】', note:'<span class="w">資料是 2023 年經典操作改寫，請先實測。</span>'}],
+ patch:['<b>2026/12/17</b>：OD 升龍被打飛距離變長、灌籃改成硬倒地，<b>OD 升龍之後的追擊要重測</b>。修好現代自己轉中閃光拳出不來的問題。'],
+ src:[['kamigame 必殺技','https://kamigame.jp/streetfighter6/page/332265038129689039.html'],['kamigame 評價','https://kamigame.jp/streetfighter6/page/350089719108922588.html'],['note 2026/03','https://note.com/wantyandx/n/n7e0c456a6b9e']]},
+
+{id:'ryu', name:'隆', en:'RYU', group:'波動系', type:'基本型',
+ lead:'最標準的波動昇龍。<b>輔助中會自動花 2 格鬥氣和超必殺</b>，不划算，平常用輔助輕就好。',
+ axes:[
+  ['波動拳逼跳','【SP】','一直丟，逼對手跳。'],
+  ['昇龍拳對空','【→SP】','對手一跳就按。'],
+  ['下中腳 → 波動拳','【↓中】【SP】','中距離戳，打中或被擋都順便丟波。']],
+ sp:[
+  ['【SP】','波動拳 Hadoken',''],
+  ['【→SP】','昇龍拳 Shoryuken','一鍵對空。'],
+  ['【↓SP】','上段足刀 High Blade Kick','<span class="w">12/17 後揮空更容易被打。</span>'],
+  ['【←SP】','龍捲旋風腳 Tatsumaki',''],
+  ['【↓↙←輕】等 / 【↓↓輕】等','波掌擊 ／ 電刃練氣','這兩招只能自己轉。']],
+ combos:[
+  {t:'輔助輕', b:['easy','pop'], cost:'不用', n:'【(Auto按住)輕.輕.輕】', note:'站輕腳 → 中上段足刀，約 1180。最安全。'},
+  {t:'中拳 → 輔助中一下 → 昇龍', b:['easy'], cost:'不用', n:'【中】【(Auto按住)中】【→SP】', note:'Auto 中<b>只按一下</b>，然後<b>放開 Auto 按 →SP</b>。連打下去會走花資源的路線。'},
+  {t:'下中腳 → 波動拳', b:['test'], cost:'不用', n:'【↓中】【SP】', note:'經典操作的基本連段，現代應該一樣，待實測。'},
+  {t:'綠衝 → 龍捲', b:['hard'], cost:'3 格', n:'【↓中】【DP→→】【(Auto按住)中】【←SP】', note:'最後放開 Auto 再按 ←SP。'},
+  {t:'輔助重收 SA3', b:[], cost:'3 格超必殺', n:'【(Auto按住)重.重.重.重】', note:'起手 20 幀很慢，<b>只打對手的大破綻</b>。'}],
+ patch:['<b>2026/12/17</b>：站重拳被擋 -3、上段足刀揮空更危險、輕／OD 波掌擊加 30% 起手補正。上面的連段沒有被改壞。'],
+ src:[['kamigame 必殺技','https://kamigame.jp/streetfighter6/page/328250127380705013.html'],['kamigame 連段','https://kamigame.jp/streetfighter6/page/299835871639650448.html'],['gameranbu','https://gameranbu.jp/streetfighter6/487832f3c4c39ea43a74']]},
+
+/* ---------- 蓄力系 ---------- */
+{id:'guile', name:'古烈', en:'GUILE', group:'蓄力系', type:'守備型',
+ lead:'有人說是全遊戲最好學的角色。<b>注意：現代的一鍵招也要蓄力</b>（約 0.75 秒），蹲著擋就會自動蓄好。超必殺的按法跟別人不一樣。',
+ axes:[
+  ['蹲擋蓄力 + 音速手刀','【←(蓄)SP】','蹲著按 ↙ 擋，同時蓄好兩種力，用音速手刀控距離。'],
+  ['空翻腳刀對空','【↓(蓄)SP】','6 幀發生。沒蓄到力就用 <b>↓重</b> 對空。'],
+  ['被壓用 OD 空翻','【(Auto按住)↓(蓄)SP】','無敵反擊。抓到破綻就打輔助輕 ×4。']],
+ sp:[
+  ['【SP】','輕音速刃 Sonic Blade','不用蓄。'],
+  ['【←(蓄)SP】','輕音速手刀 Sonic Boom','一鍵出不了完美版。'],
+  ['【↓(蓄)SP】','中空翻腳刀 Somersault Kick','↙／↓／↘ 都能蓄。強版要自己輸入。'],
+  ['【SP＋重】','<b>SA2</b> 實拳手','<span class="w">不用蓄。注意這個是 SA2，不是 SA1。</span>'],
+  ['【←(蓄)SP＋重】 / 【↓(蓄)SP＋重】','SA1 音速颶風 ／ SA3 交叉火力空翻','要蓄力。']],
+ combos:[
+  {t:'輔助輕 ×4', b:['easy','pop'], cost:'不用', n:'【(Auto按住)輕.輕.輕.輕】', note:'↓輕腳 → ↓輕拳 → 站輕腳 → 強空翻腳刀。<b>下段起手、完全不花資源</b>。打的時候按住 ↙ 可以同時蓄力。'},
+  {t:'輔助輕收 SA3', b:[], cost:'3 格超必殺', n:'【(Auto按住＋↙)輕.輕.輕.輕】【↓(蓄)SP＋重】', note:'整段按住 ↙ 蓄力，最後出 SA3。'},
+  {t:'跳入 → 輔助重 → 強空翻', b:['hard'], cost:'不用', n:'【(跳入)重】【(Auto按住＋↙)重.重】【↑重】', note:'跳重打中，按住 Auto 和 ↙ 打兩下重，最後<b>往上＋重</b>出強空翻。'},
+  {t:'綠衝連段', b:['hard'], cost:'3 格', n:'【←重】【DP→→】【重】【(Auto按住＋↙)重.重】【↑重】', note:'資料對應 2026/03 版本。'}],
+ patch:['2026/03/17：↓重可以取消，有新連段。','2026/12/17：輕音速刃持續時間 45 → 65 幀。','日期待確認：Drake Fang 落地反彈縮短，「Drake Fang Counter → 強空翻」可能會斷。'],
+ src:[['sorehododemonai 現代古烈','https://sorehododemonai-gamer-a.hatenablog.com/entry/2023/10/25/032105'],['なぎ note 連段','https://note.com/sif_nephilim/n/n48e88e6c70c2'],['なぎ note','https://note.com/sif_nephilim/n/n67a391b147ea']]},
+
+{id:'deejay', name:'迪·傑', en:'DEE JAY', group:'蓄力系', type:'守備型',
+ lead:'蓄力角色，攻略站評他的<b>現代適性偏低</b>（kamigame 5/10），想長期玩建議經典操作。但輔助重傷害很高，前期很好用。',
+ axes:[
+  ['蹲擋蓄力 + 斬風','【←(蓄)SP】','蹲著按 ↙ 擋同時蓄力，用斬風牽制。'],
+  ['連環折刀對空','【↓(蓄)SP】','強版、有無敵。打為了躲波跳起來的人。'],
+  ['近身用後踢趕人','【→SP】','打中會倒地。']],
+ sp:[
+  ['【SP】','爽酷 Jus Cool','之後按輕／中／重／→SP 派生。'],
+  ['【←(蓄)SP】','中斬風 Air Slasher','飛行道具。'],
+  ['【↓(蓄)SP】','強連環折刀 Jackknife Maximum','對空，有無敵。'],
+  ['【→SP】','快速迴旋後踢 Quick Rolling Sobat',''],
+  ['【SP＋重】','SA1 終極迴旋踢','<span class="w">沒有無敵，不能當反擊用。</span>']],
+ combos:[
+  {t:'輔助重', b:['easy','pop'], cost:'會自動用 OD 和 SA3', n:'【(Auto按住)重.重.重.重】', note:'有資源時約 4670，<b>前期主要的傷害來源</b>。確反、鬥氣衝擊之後都能用。沒 OD 時自動走短版。'},
+  {t:'下輕 → 後踢', b:['easy'], cost:'不用', n:'【↓輕.↓輕】【→SP】', note:'約 1000–1140。'},
+  {t:'鬥氣衝擊之後', b:['hard'], cost:'DI', n:'【DI】【↓重】【(Auto按住)中】【↓(蓄)↑重】', note:'DI 打出 Punish Counter 後接。最後是自己輸入的連環折刀，約 2644–2800。'}],
+ patch:['2025/06：強連環折刀 6 → 5 幀。SA2 在畫面暗下來後可以選版本（不按／←／→），但另一來源說只能出輕版，<span class="w">待確認</span>。','2026/03/17：↓中拳、↓重拳硬直變長。'],
+ src:[['kamigame 必殺技','https://kamigame.jp/streetfighter6/page/340720808764668801.html'],['kamigame 評價和連段','https://kamigame.jp/streetfighter6/page/350089989993852124.html'],['kamigame 立ち回り','https://kamigame.jp/streetfighter6/page/364634271169662108.html']]},
+
+/* ---------- 投技系 ---------- */
+{id:'marisa', name:'瑪莉莎', en:'MARISA', group:'投技・重擊系', type:'重擊型', flag:'08/03 改按法',
+ lead:'你已經有完整的瑪莉莎頁面，這裡只放重點。<span class="w">注意下面的按法衝突。</span>',
+ conflict:'SuperCombo（2026/09 版）和 2026/08/03 改版內容寫：<b>←SP 變成超人拳、↓SP 變成四馬戰車，反轉拳只能自己轉</b>（↓↙←＋攻擊）。這跟你 <b>marisa-modern-combos.html</b> 寫的「←SP 反轉拳、↓SP 超人拳」不一樣。你的頁面如果是照 8 月以前的影片寫的，那邊的 ←SP／↓SP 可能已經過時。<b>請進訓練模式各按一次確認。</b>',
+ axes:[
+  ['短劍硬擠','【SP】','上半身有霸體，硬吃一下打回去。<span class="w">會被下段打穿。</span>'],
+  ['對空','【↓重】 / 【→SP】','↓重是主力對空，要早出。也可以用安全帽接跳入。緊急時用 ←SP＋重（SA2 全身無敵）。'],
+  ['擊倒後安全帽三擇','【→SP(按住)】','派生中段、下段、摔，搭配蓄力攻擊。']],
+ sp:[
+  ['【SP】','羅馬短劍 Gladius','輕版；按住 SP 是蓄力版。'],
+  ['【→SP】','安全帽 Scutum','派生：SP／攻擊＝中段、←＋攻擊＝下段、↓＋攻擊＝摔。'],
+  ['【↓SP】','四馬戰車 Quadriga','<span class="w">2026/08 後（待確認）</span>，↙／↓／↘ 選強度。'],
+  ['【←SP】','超人拳 Phalanx','<span class="w">2026/08 後（待確認）</span>。'],
+  ['【↓↙←重.→輕】','反轉拳 Dimachaerus','<span class="w">2026/08 後只能自己轉（待確認）</span>。']],
+ combos:[
+  {t:'輔助中', b:['easy','pop'], cost:'會自動用 OD 和 SA2', n:'【(Auto按住)中.中.中.中】', note:'中拳兩下 → OD 短劍 → SA2。被擋會停在中拳兩下。2026/08 後打到空中的對手也能確定連上。'},
+  {t:'中 Auto ＋ 短劍', b:['easy'], cost:'不用', n:'【(Auto按住)中.中】【SP】', note:'和你的頁面一樣：放開 Auto 再按 SP。SP 現在是輕版短劍，接不接得上待你實測。'},
+  {t:'後重拳 → 重反轉拳', b:['test'], cost:'不用', n:'【←重】【↓↙←重.→輕】【↙SP】', note:'可以帶到牆邊。這段用自己轉的反轉拳，不受 SP 改位影響。'}],
+ patch:['<b>2026/08/03</b>：SP 方向重新分配（見上）。','2026/12/17：按住版 ↓重腳 變成硬倒地。沒有連段被改壞。','<span class="w">提醒：輔助重 ×5 被擋時反轉拳照樣會打出來，很危險。</span>'],
+ link:'marisa-guide.html',
+ src:[['SuperCombo 瑪莉莎（2026/09 快照）','https://web.archive.org/web/20261024020653/https://wiki.supercombo.gg/w/Street_Fighter_6/Marisa'],['Pan_Sifu S4 現代瑪莉莎','https://www.bilibili.com/video/BV1NhtZ6LEQK'],['gameranbu','https://gameranbu.jp/streetfighter6/ae2f8898affd06bb322f']]},
+
+{id:'zangief', name:'桑吉爾夫', en:'ZANGIEF', group:'投技・重擊系', type:'投技型',
+ lead:'現代操作最大的受益者之一：<b>螺旋打樁機一鍵就出</b>，不用轉 360，SA3 也不用 720。',
+ axes:[
+  ['頭槌','【(Auto按住)重】','B 站有影片直接叫它「現代老桑三板斧」之一。'],
+  ['一鍵打樁','【SP】','走過去直接抓。按住 Auto 是 OD 版，更有威脅。'],
+  ['站重拳霸體','【重】','有霸體，可以硬吃對手的攻擊。對空用 <b>↓SP 金臂勾</b>。']],
+ sp:[
+  ['【SP】 / 【→SP】','重螺旋打樁機 Screw Piledriver','輕、中版抓得比較遠，但要自己轉一圈。'],
+  ['【←SP】','俄式背摔 ／ 西伯利亞特快','距離遠時變西伯利亞特快。<span class="w">12/17 後揮空更容易被打。</span>'],
+  ['【↓SP】 / 【中＋重】','雙重金臂勾 Double Lariat','對空，慢但可靠。'],
+  ['【(空中)SP】','羅宋湯炸彈','空中摔，空對空用。'],
+  ['【↓SP＋重】','SA3','一鍵出，不用 720。SA1（SP＋重）現代傷害較低。']],
+ combos:[
+  {t:'輔助重', b:['easy','pop'], cost:'會自動用 OD 和 SA3', n:'【(Auto按住)重.重.重】', note:'頭槌 → OD 金臂勾 → SA3。'},
+  {t:'輔助輕', b:['easy'], cost:'會用 OD', n:'【(Auto按住)輕.輕.輕】', note:'↓輕腳 → 站輕拳 → OD 金臂勾。<b>整段按住 →</b>。鬥氣燒盡時只有貼身才連得上。'},
+  {t:'斜下中拳 → 金臂勾', b:['test'], cost:'不用', n:'【↘中】【中＋重】', note:'他最常用的可確認連段（約 2200）。按住 → 比較容易打到。'},
+  {t:'頭槌 → 斜下中拳 → 金臂勾', b:['test'], cost:'不用', n:'【(Auto按住)重】【↘中】【中＋重】', note:'不花資源傷害最高的。頭槌後<b>放開 Auto</b>，否則會變 OD。'},
+  {t:'跳重 → SA1', b:['test'], cost:'1 格超必殺', n:'【(跳入)重(按住)】【↘中】【SP＋重】', note:''}],
+ patch:['2026/12/17：西伯利亞特快揮空硬直變長；前摔、下摔改成 8 幀、距離變長。','2026/08/03：拳腳取消的金臂勾更容易打到。沒有連段被改壞。'],
+ src:[['B 站「現代老桑三板斧」','https://www.bilibili.com/video/BV14khCzaERf'],['SuperCombo 桑吉爾夫（快照）','https://web.archive.org/web/20261201234917/https://wiki.supercombo.gg/w/Street_Fighter_6/Zangief']]},
+
+{id:'manon', name:'瑪濃', en:'MANON', group:'投技・重擊系', type:'投技型',
+ lead:'指令投一鍵就出。<b>每摔成功一次獎牌 +1（最多 5 級）</b>，等級越高指令投越痛，3 級以上確反用摔通常比連段痛。<span class="w">沒有 OD 無敵技，被壓只能擋。</span>',
+ axes:[
+  ['站中腳牽制','【中】','可以取消，有鬥氣就接綠衝去擇。'],
+  ['指令投上獎牌','【SP】 / 【↓SP】','SP 指令投或 ↓SP 顛倒旋轉累積獎牌。對手開始跳或後退就改打。'],
+  ['OD 畫圈對空','【(Auto按住)→SP】','鬥氣不夠時用 ↓重 打下來。']],
+ sp:[
+  ['【SP】','強黃金旋轉木馬 Manège Doré','指令投。等級 1→5：一鍵 1600 → 2960。'],
+  ['【→SP】','中畫圈 Rond-point',''],
+  ['【↓SP】','顛倒旋轉 Renversé','抓取類，也會加獎牌。OD 版能穿波。'],
+  ['【←SP】','弱解離 Dégagé','下段，<span class="w">被擋很虧</span>。'],
+  ['【SP＋重】','SA1','在牆邊可以換位逃出。']],
+ combos:[
+  {t:'輔助重（確反）', b:['easy','pop'], cost:'2 格', n:'【(Auto按住)重.重.重.重】', note:'約 3140。'},
+  {t:'下輕 → 畫圈', b:['easy'], cost:'不用', n:'【↓輕.↓輕】【→SP】', note:'約 1000–1140。'},
+  {t:'後中 → 解離', b:[], cost:'不用', n:'【←中.中】【←SP】', note:'約 1740–1900。'},
+  {t:'對空加獎牌', b:[], cost:'2 格', n:'【(Auto按住)→SP】【↓SP】', note:'OD 畫圈打下來後接顛倒旋轉，順便 +1 獎牌。'},
+  {t:'鬥氣衝擊 → 指令投', b:['easy'], cost:'DI', n:'【DI】【SP】', note:'DI 打出 Punish Counter 後直接摔，傷害看獎牌等級（2560–3920）。'}],
+ patch:['2026/08/03：黃金旋轉木馬持續 2 → 3 幀、大鞭旋被擋 -5 → -3。','2026/12/17：強解離連段變長。'],
+ src:[['kamigame 必殺技','https://kamigame.jp/streetfighter6/page/341508069810795269.html'],['kamigame 連段','https://kamigame.jp/streetfighter6/page/302016678814828204.html'],['gameranbu','https://gameranbu.jp/streetfighter6/8d60be7ff6690c5a753b']]},
+
+{id:'honda', name:'本田', en:'E. HONDA', group:'投技・重擊系', type:'重擊型',
+ lead:'頭槌一招打天下。<b>普通版頭槌有對空無敵</b>，牽制、對空、連段收尾都用它。',
+ axes:[
+  ['頭槌','【←SP】','牽制、對空、收尾全能。'],
+  ['百裂張手固防','【SP】','輕版被擋 ±0，還會削鬥氣條。'],
+  ['大銀杏投','【↓SP】','對手擋習慣了，一鍵指令投打投二擇。']],
+ sp:[
+  ['【SP】','輕百裂張手 Hundred Hand Slap',''],
+  ['【←SP】','中超級頭槌 Sumo Headbutt','<span class="w">一鍵要不要蓄力待確認。</span>OD 版【(Auto按住)←SP】是無敵反擊。'],
+  ['【↓SP】','大銀杏投 Oicho Throw','一鍵指令投。'],
+  ['【→SP】','相撲衝刺 Sumo Dash','之後按攻擊＝鐵砲三連掌、↓＋攻擊＝大砲上舉。'],
+  ['【↓(蓄)↑重】','超級百貫落 Sumo Smash','<span class="w">來源矛盾：多數說只能自己輸入。</span>']],
+ combos:[
+  {t:'下輕 → 頭槌', b:['easy','pop'], cost:'不用', n:'【↓輕.↓輕】【←SP】', note:'打中會倒地。'},
+  {t:'輔助輕', b:['easy'], cost:'不用', n:'【(Auto按住)輕.輕.輕】', note:'↓輕腳 → ↓輕拳 → 輕百裂。'},
+  {t:'中拳 → 下輕 → 頭槌', b:[], cost:'不用', n:'【中】【↓輕】【←SP】', note:'站中拳打中有利，可以接下輕（要抓時機）。'},
+  {t:'輔助重收 SA3', b:[], cost:'會自動用 OD 和 SA3', n:'【(Auto按住)重.重.重.重.重】', note:'站重腳 → OD 百裂 → 下輕拳 → 中頭槌 → SA3。'}],
+ patch:['2026/12/17：↓中拳打中 +3 → +5、更好接；輕百裂加 20% 起手補正（用 SP 起手傷害變低）。都是加強，沒有連段被改壞。'],
+ src:[['SuperCombo 本田（快照）','https://web.archive.org/web/20260221220950/https://wiki.supercombo.gg/w/Street_Fighter_6/E._Honda'],['Pan_Sifu 現代本田不搓招','https://www.bilibili.com/video/BV1ozrCY8EfY'],['gameranbu','https://gameranbu.jp/streetfighter6/bde38aab75ae45eccc6f']]},
+
+{id:'lily', name:'莉莉', en:'LILY', group:'投技・重擊系', type:'重擊型',
+ lead:'招少好記。<b>先用鷹風存「風纏」</b>，有存量時鷹塔變強，被擋也是你先動。',
+ axes:[
+  ['先存風纏','【←SP】','遠距離丟鷹風存，近距離用輔助重存。建議存到 2 個。'],
+  ['鷹塔接近 → 二擇','【↓SP】','有風纏時被擋也有利，接著選「輕攻擊」或「SP 指令投」。'],
+  ['戰斧爆摔對空','【→SP】','對空完再 ←SP 補存量。']],
+ sp:[
+  ['【SP】','強墨西哥颱風 Mexican Typhoon','指令投，一鍵出不會失手。'],
+  ['【→SP】','中戰斧爆摔 Tomahawk Buster','8 幀，主力對空。'],
+  ['【↓SP】','中鷹塔 Condor Spire','有風纏時是強化版。OD 版能穿波。'],
+  ['【←SP】','中鷹風 Condor Wind','存風纏。'],
+  ['【(空中)SP】','鷹襲 Condor Dive','']],
+ combos:[
+  {t:'輔助重', b:['easy','pop'], cost:'有 3 格超必殺會自動用', n:'【(Auto按住)重.重.重】', note:'↓重 → 中鷹風（順便存風纏）→ SA3，約 4600。被擋也不容易被反擊，<span class="w">但中途會被 DI 打斷</span>。'},
+  {t:'輕三下 → 鷹塔', b:['easy'], cost:'不用（要有風纏）', n:'【輕.輕.輕】【↓SP】', note:'約 1278–1410。'},
+  {t:'確反：沙漠風暴', b:['hard'], cost:'不用', n:'【重】【→重.重.重】【↓↙←重】', note:'重拳打出 Punish Counter 後接，最後自己轉強鷹風，約 2860。'},
+  {t:'碎角綠衝', b:['hard','test'], cost:'3 格', n:'【←重】【DP→→】【←重】【(Auto按住)中】【→SP】', note:'<span class="w">12/17 碎角（←重）被削弱，這條還能不能接請先測。</span>'}],
+ patch:['<b>2026/12/17</b>：碎角（←重）被削弱，最可能影響上面的綠衝連段。','2026/08/03：弱鷹風不按住會自動派生打擊。'],
+ src:[['kamigame 必殺技','https://kamigame.jp/streetfighter6/page/341676251703970012.html'],['kamigame 評價和連段','https://kamigame.jp/streetfighter6/page/350088999953554576.html'],['kamigame 立ち回り','https://kamigame.jp/streetfighter6/page/364633517772016065.html']]},
+
+/* ---------- 速攻系 ---------- */
+{id:'chunli', name:'春麗', en:'CHUN-LI', group:'速攻・技巧系', type:'牽制型',
+ lead:'腳長、牽制強。<span class="w">2025/06 起 SP 是「輕」百裂腳</span>，舊攻略寫的「SP＝中百裂」已經不對了。',
+ axes:[
+  ['氣功拳控場','【←SP】','一鍵不用蓄力。'],
+  ['天昇腳對空','【→SP】','9 幀。'],
+  ['下中腳戳','【↓中】','打中就綠衝衝上去。']],
+ sp:[
+  ['【SP】','輕百裂腳 Hundred Lightning Kicks','2025/06 前是中版。'],
+  ['【→SP】','強天昇腳 Tensho Kicks','對空。'],
+  ['【↓SP】','霸山蹴 Hazanshu','2026/08 起 ↙／↓／↘ 選強度。'],
+  ['【←SP】','強氣功拳 Kikoken','不用蓄。'],
+  ['（自己輸入）','旋轉鶴腳、行雲流水架勢','只能手動。']],
+ combos:[
+  {t:'輕三下 → 百裂腳', b:['easy','pop'], cost:'不用', n:'【輕.輕.輕】【SP】', note:''},
+  {t:'輔助輕', b:['easy'], cost:'不用', n:'【(Auto按住)輕.輕】', note:'站輕腳 → 輕百裂腳，約 940。傷害低但安全。'},
+  {t:'輕兩下 → OD 百裂', b:[], cost:'2 格', n:'【輕.輕】【(Auto按住)SP】', note:'可以打倒對手。'},
+  {t:'接 SA2', b:[], cost:'2 格＋2 格超必殺', n:'【輕.輕】【(Auto按住)SP】【←SP＋重】', note:'或直接打輔助重（約 4511，自動用 OD 和 SA3）。'}],
+ patch:['2026/12/17：發勁（←重拳）被擋 -1 → +1，可以繼續壓。修好現代自己轉中／OD 百裂腳的問題。','2026/03/17：輕霸山蹴傷害和無敵被削。'],
+ src:[['kamigame 評價（2026/09）','https://kamigame.jp/streetfighter6/page/272599381025267114.html'],['kamigame 連段','https://kamigame.jp/streetfighter6/page/300699066566742913.html'],['にこ太郎 note','https://note.com/nikotarosun/n/n08b6f51968e6']]},
+
+{id:'cammy', name:'倩咪', en:'CAMMY', group:'速攻・技巧系', type:'速攻型',
+ lead:'速度快、招式少。<span class="w">輔助重只按 2 下</span>，按到第 3 下會出 OD，白白用掉鬥氣。',
+ axes:[
+  ['站重拳牽制','【重】','中距離，被擋 -3，打出 Punish Counter 會倒地。'],
+  ['神槍砲對空','【→SP】','正上方的跳入改用 ←中（上勾拳）。'],
+  ['下中腳 + 綠衝','【↓中】','鬥氣夠就預先輸入綠衝。對付波用 ←SP 前衝反手拳穿過去。']],
+ sp:[
+  ['【SP】','中螺旋飛箭 Spiral Arrow',''],
+  ['【→SP】','神槍砲 Cannon Spike','<span class="w">一鍵出的是中版還是強版，來源矛盾。</span>OD 版有無敵。'],
+  ['【←SP】','強前衝反手拳 Quick Spin Knuckle','能穿波，被擋 +3。'],
+  ['【↓SP】','流氓組合 Hooligan Combination','可以按住。'],
+  ['【(空中)SP】','中對地神槍砲 Cannon Strike','']],
+ combos:[
+  {t:'輔助輕', b:['easy','pop'], cost:'不用', n:'【(Auto按住)輕.輕.輕】', note:'約 1070。被擋時第 3 段不會出。'},
+  {t:'確反：下重 → 輔助重兩下 → 飛箭', b:['easy'], cost:'不用', n:'【↓重】【(Auto按住)重.重】【SP】', note:'約 2600。<b>Auto 重只按 2 下，放開 Auto 再按 SP</b>。'},
+  {t:'綠衝 → 上勾組合', b:['hard','test'], cost:'3 格', n:'【↓中】【DP→→】【(Auto按住)重】【←中.中】【(前跳)中】【(空中)↓↙←重】', note:'約 2101。最後是自己輸入的強對地神槍砲，換成空中 SP（中版）接不接得上待確認。'}],
+ patch:['2026/08/03：OD 前衝反手拳被擋 -2 → +3；輕攻擊連打取消更好按。','2024/12：OD 對地神槍砲跳入後接不到上勾拳了。'],
+ src:[['kamigame 必殺技','https://kamigame.jp/streetfighter6/page/325650821159105797.html'],['kamigame 連段','https://kamigame.jp/streetfighter6/page/270448875146349440.html'],['gameranbu','https://gameranbu.jp/streetfighter6/92dae658a1c60a3b307f']]},
+
+{id:'juri', name:'韓蛛俐', en:'JURI', group:'速攻・技巧系', type:'速攻型',
+ lead:'<b>先存「風破」再打</b>：有存量時連段不用鬥氣也很痛，SP 歲破衝也會變強。',
+ axes:[
+  ['下中腳戳','【↓中】','打中就接綠衝；被擋就接 ←SP 存風破。'],
+  ['天穿輪對空','【→SP】','5 幀，一鍵強版。'],
+  ['存了風破就往前','【SP】','用強化版歲破衝當盾牌前進。被壓起身用【(Auto按住)→SP】OD 天穿輪（無敵）。']],
+ sp:[
+  ['【SP】','歲破衝 Saihasho','有風破時是強化版。'],
+  ['【→SP】','強天穿輪 Tensenrin','對空。OD 版第 1 幀起無敵。'],
+  ['【↓SP】','暗劍殺 Ankensatsu','有風破時強化，後面可接 ↓中。'],
+  ['【←SP】','中風破刃 Fuhajin','存 1 個風破。'],
+  ['【(空中)SP】','疾空閃 Shiku-sen','打中再按 SP 派生。']],
+ combos:[
+  {t:'輔助重 → 存風破', b:['easy','pop'], cost:'不用', n:'【(Auto按住)重.重.重】【←SP】', note:'約 2310，順便存 1 個風破。<b>放開 Auto 再按 ←SP</b>。<span class="w">輔助重多按會自動出 OD 暗劍殺，用掉鬥氣。</span>'},
+  {t:'輔助輕', b:['easy'], cost:'不用', n:'【(Auto按住)輕.輕.輕】', note:'近距離、確反用。'},
+  {t:'下輕兩下 → 風破刃', b:['easy'], cost:'不用', n:'【↓輕.↓輕】【←SP】', note:'約 876–960。'},
+  {t:'中 → 輔助中 → 風破刃', b:[], cost:'不用', n:'【中】【(Auto按住)中】【←SP】', note:'約 1584–1680。'},
+  {t:'有風破時', b:[], cost:'用 1 個風破', n:'【(Auto按住)重】【↓SP】【↓中】【←SP】', note:'約 1918–2110，打完又存回來。'},
+  {t:'綠衝', b:['hard'], cost:'3 格', n:'【中】【(Auto按住)中】【DP→→】【↓重】【中】【(Auto按住)中】【←SP】', note:'約 2676–2724。'}],
+ patch:['2025/06：輕＋重同時按改成出 OD 暗劍殺。','2026/08/03：鈎鐮斬（←重）打中 +3，確定能接暗劍殺。上面的新手連段沒有被改壞。'],
+ src:[['kamigame 必殺技','https://kamigame.jp/streetfighter6/page/334610870531311163.html'],['kamigame 連段','https://kamigame.jp/streetfighter6/page/351731221568435107.html'],['scrapbox 韓蛛俐 現代','https://scrapbox.io/1cc/%E9%9F%93%E8%9B%9B%E4%BF%90(%E5%BF%AB%E6%89%93%E6%97%8B%E9%A2%A86)%2F%E7%8F%BE%E4%BB%A3%E6%A8%A1%E5%BC%8F'],['gameranbu','https://gameranbu.jp/streetfighter6/91167dd6817fb904157a']]},
+
+{id:'kimberly', name:'金伯莉', en:'KIMBERLY', group:'速攻・技巧系', type:'擇型',
+ lead:'跑過去擇的忍者。<b>噴漆罐沒有一鍵版</b>，要自己按 ↓↓＋攻擊。連段資料比較舊（2025/06 前），傷害數字可能過時。',
+ axes:[
+  ['輔助中 + 綠衝','【(Auto按住)中】','中距離戳，鬥氣夠就預先輸入綠衝衝進去。'],
+  ['旋風腳對空','【←SP】','要早出。'],
+  ['疾馳二擇','【→SP】【↓重】','疾馳後 ↓＋攻擊是下段滑鏟；靠近對手會自動跳起來，再按攻擊是摔。擊倒後放噴漆罐【↓↓輕】再擇。']],
+ sp:[
+  ['【SP】','中流轉一文字 Vagabond Edge',''],
+  ['【→SP】','疾馳 Sprint','派生：↓＋攻擊＝滑影（下段）、→＋攻擊＝獵頭踢、靠近自動弧空。'],
+  ['【↓SP】','彩隱形 Hidden Variable','瞬移到對手面前，可從拳腳取消。<span class="w">OD 版容易被一鍵對空打下來。</span>'],
+  ['【←SP】','強武神旋風腳 Bushin Senpukyaku','對空。'],
+  ['【↓↓輕】等','噴漆罐','只能自己輸入。2026/08 存量上限 2 → 3。']],
+ combos:[
+  {t:'輔助重', b:['easy','pop'], cost:'有 3 格超必殺會自動用', n:'【(Auto按住)重.重.重.重】', note:'站重 → 武神虎連牙 → 疾馳 → 滑影，有 3 格超必殺會接 SA3。<span class="w">路線只部分確認。</span>'},
+  {t:'下輕三下 → 弱流轉', b:['test'], cost:'不用', n:'【↓輕.↓輕.↓輕】【↓↘→輕】', note:'約 1296。最後要<b>自己轉</b>弱版；SP 出的是中版，接不接得上待確認。'}],
+ patch:['2026/03/17：彩隱形之後的拳腳變強。','2026/08/03：噴漆罐上限 2 → 3，補正變重。','2026/12/17：站重腳有利增加。'],
+ src:[['kamigame 必殺技','https://kamigame.jp/streetfighter6/page/334450141983432428.html'],['kamigame 連段','https://kamigame.jp/streetfighter6/page/314055261037816581.html'],['kamigame 立ち回り','https://kamigame.jp/streetfighter6/page/280130438289211602.html']]},
+
+{id:'jamie', name:'傑米', en:'JAMIE', group:'速攻・技巧系', type:'成長型',
+ lead:'要<b>喝酒升等</b>才會變強（酒量 Lv2 解鎖爆迴、Lv3 解鎖點辰）。輔助輕不花資源還會加酒。',
+ axes:[
+  ['輔助輕加酒','【(Auto按住)輕.輕.輕】','先把酒喝上去。'],
+  ['下中腳、站重腳輪流戳','【↓中】 / 【重】',''],
+  ['張弓腿對空','【→SP】','10 幀偏慢，要早按。Lv2 後用 ↓SP 爆迴穿波繼續壓。']],
+ sp:[
+  ['【SP】','流醉拳 Freeflow Strikes',''],
+  ['【→SP】','張弓腿 Arrow Kick','對空。OD 版有無敵。'],
+  ['【↓SP】','爆迴 Bakkai','酒量 Lv2 以上。2026/08 起 ↙＝輕、↘＝重。'],
+  ['【←SP】','點辰 Tenshin','指令投，酒量 Lv3 以上。'],
+  ['【↓↓輕】等','喝酒','只能自己輸入。酒量不夠時 ↓SP、←SP 會變流醉拳。']],
+ combos:[
+  {t:'輔助輕', b:['easy','pop'], cost:'不用', n:'【(Auto按住)輕.輕.輕】', note:'↓輕腳 → ↓輕拳 → 輕流醉腳，<b>不花資源還會加酒</b>。'},
+  {t:'輔助中', b:['test'], cost:'有超必殺會自動用', n:'【(Auto按住)中.中.中】', note:'有超必殺就自動放 SA2，酒量直接到滿。<span class="w">兩個來源寫法不同。</span>'},
+  {t:'綠衝', b:['hard'], cost:'3 格', n:'【↓中】【DP→→】【中】【↓重】【↓↙←重】', note:'酒量 Lv2 以上最後可以改按 ↘SP。'}],
+ patch:['2026/08/03：現代新增輕／重爆迴。','2026/12/17：醉酩襲第 3 下打飛距離變短，<b>牆邊追擊要重測</b>。'],
+ src:[['note「Mジェイミー(2026/8)」','https://note.com/mz45aqvdua/n/n656621bea706'],['amber note Year 4','https://note.com/gardenstory/n/n610bb12556cd']]},
+
+{id:'blanka', name:'布蘭卡', en:'BLANKA', group:'速攻・技巧系', type:'亂鬥型',
+ lead:'B 站評語：「記很少的招就能打，跳來跳去讓對手猜拳」。<span class="w">滾球被擋很虧</span>，別一直滾。',
+ axes:[
+  ['滾球突進','【←SP】','全畫面衝過去，但被擋風險大。OD 版【(Auto按住)←SP】被擋比較安全。'],
+  ['對空','【↓SP】 / 【↓重】','垂直滾動要早出；↓重遠距離也能對空。被壓用 OD 垂直滾動【(Auto按住)↓SP】。'],
+  ['擊倒後放娃娃','【↓↓輕】','放布蘭卡娃娃，再跳來跳去做擇。']],
+ sp:[
+  ['【SP】','雷電放電 Electric Thunder',''],
+  ['【←SP】','中滾動攻擊 Rolling Attack','空中也能出。'],
+  ['【↓SP】','輕垂直滾動 Vertical Rolling','不能選強度。OD 版是無敵反擊。'],
+  ['【→SP】','彩虹球 Backstep Rolling','只能一鍵出。'],
+  ['【↓↓輕】等','布蘭卡娃娃','只能自己輸入。<span class="w">一鍵招要不要蓄力待確認。</span>']],
+ combos:[
+  {t:'輔助輕', b:['easy','pop'], cost:'不用', n:'【(Auto按住)輕.輕.輕】', note:'站輕腳 → ↓輕拳 → 雷電。'},
+  {t:'輔助中 → 滾球', b:['test'], cost:'不用', n:'【(Auto按住)中.中】【←SP】', note:'約 2060。<b>放開 Auto 再按 ←SP</b>。'},
+  {t:'輔助重 → 放娃娃', b:['pop'], cost:'不用', n:'【(Auto按住)重.重.重】【↓↓輕】', note:'打到第 3 下（Wild Lift）後馬上放娃娃，最常見又安全的放法。'},
+  {t:'輔助重打滿', b:[], cost:'有 3 格超必殺會自動用', n:'【(Auto按住)重.重.重.重.重】', note:'最後收 SA3。被擋會停在第 3 下。'}],
+ patch:['<b>2026/12/17</b>：OD 雷電、空中滾動加補正，傷害下降；OD 空中滾動被擋更虧。B 站有人說「布蘭卡結束了」。','2026/08/03：後中腳（輔助中起手）揮空更危險。輔助連段沒壞。'],
+ src:[['SuperCombo 布蘭卡（快照）','https://web.archive.org/web/20261127223542/https://wiki.supercombo.gg/w/Street_Fighter_6/Blanka'],['Pan_Sifu S3 現代布蘭卡','https://www.bilibili.com/video/BV1odcJzzE9e']]},
+
+{id:'jp', name:'JP', en:'JP', group:'遠距離系', type:'遠距離型', flag:'08/03 改按法',
+ lead:'遠距離鋪道具的角色。<b>2026/08/03 改版 SP 和 ↓SP 互換</b>，以前的教學對不上。部分重要招式只能自己轉。',
+ axes:[
+  ['地刺','【SP】','一鍵出，用來對空和擋對手前進。按下後 ←／不按／→ 選位置。'],
+  ['下重拳對空','【↓重】','最穩的對空。距離近時改用空摔。'],
+  ['遠距離鋪道具','【↓↘→重】','手動托巴蘭。打中後接 ↓SP 把對手推回遠距離。']],
+ sp:[
+  ['【SP】','特里格拉夫地刺 Triglav','<b>2026/08 起</b>。'],
+  ['【↓SP】','斯特里博格 Stribog','<b>2026/08 起</b>。↙／↓／↘ 選強度。'],
+  ['【←SP】','擁抱 Embrace','飛行道具型指令投。'],
+  ['【→SP】','失憶 Amnesia','當身技，<span class="w">風險很高</span>。'],
+  ['【↓↘→輕】等 / 【↓↙←輕】等','托巴蘭 ／ 傳送門','只能自己轉。']],
+ combos:[
+  {t:'輔助輕', b:['easy','pop'], cost:'不用', n:'【(Auto按住)輕.輕.輕】', note:'↓輕腳 → 站輕拳 → 輕斯特里博格。被擋會停住。'},
+  {t:'輔助重', b:['easy'], cost:'會自動用 OD 和 SA3', n:'【(Auto按住)重.重.重.重】', note:'站重拳 → OD 托巴蘭 → 重地刺 → SA3。'},
+  {t:'站重兩下 → 斯特里博格', b:['test'], cost:'不用', n:'【重.重】【↓SP】', note:'約 2260，遠距離也穩。'},
+  {t:'招架綠衝', b:['hard','test'], cost:'1 格', n:'【DP→→】【↓中】【(Auto按住)中】【↓SP】', note:'↓中不能取消，中間要抓時機。<b>放開 Auto 再按 ↓SP</b>，否則會變 OD。'}],
+ patch:['<b>2026/08/03</b>：SP／↓SP 互換、站中改成站中腳、輔助中改由 ↓中拳起手。','2026/12/17：跳輕腳加補正；OD 擁抱打中變彈地，可能有新連段。'],
+ src:[['SuperCombo JP（快照）','https://web.archive.org/web/20261209210530/https://wiki.supercombo.gg/w/Street_Fighter_6/JP'],['Pan_Sifu S4 現代 JP','https://www.bilibili.com/video/BV1mLY86JEmx'],['ACQUA 現代 JP 新手教學','https://www.bilibili.com/video/BV1hwUiztESj']]},
+
+{id:'dhalsim', name:'達爾錫', en:'DHALSIM', group:'遠距離系', type:'遠距離型', flag:'08/03 改按法',
+ lead:'手腳超長、能瞬移。<b>2026/08/03 改動最多</b>（SP 和 →SP 互換、SA1 改成事後選角度），舊攻略全部要重新確認。<span class="w">對新手難度較高。</span>',
+ axes:[
+  ['遠距離壓制','【SP】 / 【→SP】','拱炎加火球把對手擋在遠處。'],
+  ['後中拳對空','【←中】','最穩的對空。對手跳過遠距離的波，用 Auto＋重 打。'],
+  ['被逼到牆邊就瞬移','【→輕＋中＋重】','←／→＋輕中重三鍵，主要的逃脫手段。']],
+ sp:[
+  ['【SP】','瑜伽拱炎 Yoga Arch','<b>2026/08 起</b>。按下後 ←／不按／→ 選強度。'],
+  ['【→SP】','瑜伽之火 Yoga Fire','<b>2026/08 起</b>。強度待確認。'],
+  ['【←SP】','輕瑜伽烈焰 Yoga Flame',''],
+  ['【↓SP】','瑜伽爆炎 Yoga Blast','↙／↓／↘ 選強度。'],
+  ['【SP＋重】','SA1 瑜伽地獄火','出招後再用 ←／不按／→ 選角度。']],
+ combos:[
+  {t:'輔助輕', b:['easy','pop'], cost:'不用', n:'【(Auto按住)輕.輕】', note:'↓中拳 → 輕瑜伽之火。<span class="w">08 改版沒提到輔助連段改動，推定沒變。</span>'},
+  {t:'輔助中收 SA2', b:['test'], cost:'會自動用 OD 和 SA2', n:'【(Auto按住)中.中.中】', note:'沒超必殺時最後改出 ↓重腳。'},
+  {t:'輔助重收 SA3', b:['test'], cost:'會自動用 OD 和 SA3', n:'【(Auto按住)重.重.重】', note:'距離近一點才連得上。'},
+  {t:'後中拳 → 瑜伽爆炎', b:['test'], cost:'不用', n:'【←中】【↘SP】', note:'對站著的對手。↘ 是重版是推測。'}],
+ patch:['<b>2026/08/03</b>：SP／→SP 互換、爆炎可選強度、SA1 角度改成事後選、空中瞬移種類改了。','2026/12/17：重爆炎擊倒時間變長，壓起身更有利。'],
+ src:[['dood.gg 改版轉載','https://dood.gg/en/street-fighter-6/patch-notes/'],['SuperCombo 達爾錫（2026/03 快照，按法已過時）','https://web.archive.org/web/20260409170219/https://wiki.supercombo.gg/w/Street_Fighter_6/Dhalsim'],['B 站 12.17 現代老瑜伽新連段','https://www.bilibili.com/video/BV1sgSKzeETF']]}
+];
+
+/* ================= INDEX ================= */
+const GROUPS = [...new Set(CHARS.map(c=>c.group))];
+$('index-list').innerHTML = GROUPS.map(g=>`<div class="igroup">${g}</div><div class="index">${
+  CHARS.filter(c=>c.group===g).map(c=>`<a class="ix" href="#${c.id}"><b>${c.name}</b><small>${c.en} · ${c.type}</small>${c.flag?`<span class="flag">⚠ ${c.flag}</span>`:''}</a>`).join('')
+}</div>`).join('');
+$('nav').insertAdjacentHTML('beforeend', CHARS.map(c=>`<a href="#${c.id}">${c.name}</a>`).join(''));
+
+/* ================= RENDER CHARACTERS ================= */
+const BADGE = {easy:'<span class="badge easy">新手OK</span>', pop:'<span class="badge pop">★ 最常用</span>', hard:'<span class="badge hard">進階</span>', test:'<span class="badge test">待實測</span>'};
+$('chars').innerHTML = CHARS.map(c=>{
+  let k=0;
+  return `<section class="char" id="${c.id}">
+    <div class="char-head"><h2>${c.name}</h2><span class="en">${c.en}</span><span class="type">${c.type}</span></div>
+    <p class="lead">${c.lead}</p>
+    ${c.conflict?`<div class="caveat red"><span>⚠</span><div>${c.conflict}</div></div>`:''}
+    <h3>三板斧</h3>
+    <div class="axes">${c.axes.map((a,i)=>`<div class="ax"><div class="no">${i+1}</div><div><h4>${a[0]}</h4>${nota(a[1],true)}<p>${a[2]}</p></div></div>`).join('')}</div>
+    <h3>一鍵必殺</h3>
+    <div class="tablewrap"><table class="sptable"><tr><th>按法</th><th>招式</th><th>說明</th></tr>
+      ${c.sp.map(s=>`<tr><td>${nota(s[0],true)}</td><td><b>${s[1]}</b></td><td>${s[2]}</td></tr>`).join('')}
+    </table></div>
+    <h3>簡易連段</h3>
+    ${c.combos.map(x=>{k++; return `<div class="combo${x.b.includes('test')?' untested':''}"><div class="combo-head">
+      <div class="numeral">${k}</div>
+      <div><h4>${x.t} ${x.b.map(b=>BADGE[b]).join('')}</h4><div class="cost">鬥氣：${x.cost}</div></div>
+      <button class="play">▶ 逐段播放</button></div>
+      ${nota(x.n)}${x.note?`<div class="note">${x.note}</div>`:''}</div>`}).join('')}
+    <div class="patch"><b>版本注意</b><ul>${c.patch.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+    ${c.link?`<a class="link-out" href="${c.link}">→ 看你的瑪莉莎完整攻略</a>`:''}
+    <div class="src">出處：${c.src.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('　／　')}</div>
+  </section>`;
+}).join('');
+
+/* 內容是 JS 產生的：網址帶 #角色 直接開時，產生完再跳過去 */
+if (location.hash && document.querySelector(location.hash)) {
+  const jump = ()=>document.querySelector(location.hash).scrollIntoView({behavior:'instant'});
+  jump(); document.fonts.ready.then(jump);   // 字型載入後高度會變，再跳一次
+}
+
+/* ================= back to index (mobile) ================= */
+document.body.insertAdjacentHTML('beforeend','<a class="totop" href="#index" aria-label="回到角色目錄">↑</a>');
+const totop=document.querySelector('.totop');
+addEventListener('scroll',()=>totop.classList.toggle('show', scrollY>900), {passive:true});
+
+/* ================= playback ================= */
+const sleep = ms=>new Promise(r=>setTimeout(r,ms));
+$('chars').addEventListener('click', async e=>{
+  const btn=e.target.closest('.play'); if(!btn) return;
+  const segs=[...btn.closest('.combo').querySelectorAll('.nota .seg')];
+  btn.disabled=true; btn.textContent='播放中…';
+  for (const s of segs){ s.classList.add('lit'); await sleep(750); s.classList.remove('lit'); await sleep(120); }
+  btn.disabled=false; btn.textContent='▶ 逐段播放';
+});
+</script>
+</body>
+</html>

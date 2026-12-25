@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瑪莉莎 · 現代操作新手攻略｜SF6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+TC:wght@700;900&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone:#14110e; --stone-2:#1d1915; --stone-3:#2a241d;
+    --parch:#efe6d2; --parch-dim:#b9ad94;
+    --gold:#c9a24a; --gold-hi:#f0d38a; --warn:#e0b341; --green:#9ec7a4; --bad:#ff7a6b;
+    --line:rgba(201,162,74,.28);
+    --n-br:#ffcf1a; --n-arrow:#ff4a1c; --n-l:#3fdcff; --n-m:#ffe21a; --n-h:#ff2d2d;
+    --n-auto:#d457ff; --n-sp:#4dffa6; --n-sys:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Serif TC","Songti TC",serif;color:var(--parch);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(163,48,42,.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(201,162,74,.10), transparent 60%),
+      var(--stone);
+    min-height:100vh;line-height:1.7;overflow-x:hidden;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:52px 24px 96px}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:20px}
+  .eyebrow{font-family:Cinzel,serif;letter-spacing:.42em;font-size:.78rem;color:var(--gold)}
+  h1{font-weight:900;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.05;margin:.25em 0 .2em}
+  .sub{color:var(--parch-dim);max-width:62ch}
+
+  nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin-bottom:22px;background:linear-gradient(var(--stone) 75%,transparent)}
+  nav a{font-size:.88rem;font-weight:600;color:var(--parch);text-decoration:none;border:1px solid var(--line);padding:.3em 1em;border-radius:999px;background:var(--stone);transition:.2s}
+  nav a:hover{border-color:var(--gold);color:var(--gold-hi)}
+
+  .caveat{display:flex;gap:14px;background:linear-gradient(90deg,rgba(224,179,65,.12),transparent);border-left:3px solid var(--warn);padding:14px 18px;margin-bottom:34px;font-size:.92rem}
+  .caveat b{color:var(--warn)}
+
+  .section-title{font-family:Cinzel,serif;letter-spacing:.3em;color:var(--gold);font-size:.85rem;margin:60px 0 6px;display:flex;align-items:center;gap:14px;scroll-margin-top:70px}
+  .section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .section-h{font-size:2rem;font-weight:900;margin-bottom:6px}
+  .section-d{color:var(--parch-dim);margin-bottom:22px;font-size:.95rem}
+  .section-d b{color:var(--parch)}
+
+  /* ---------- notation ---------- */
+  .nota{
+    font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;
+    font-size:1.55rem;line-height:1.55;
+    background:linear-gradient(180deg,#0d0b0a,#1b1512);border:1px solid rgba(255,207,26,.25);border-radius:6px;
+    padding:12px 16px;display:flex;flex-wrap:wrap;row-gap:4px;
+  }
+  .nota span{paint-order:stroke fill;-webkit-text-stroke:5px #000;text-shadow:0 2px 0 #000}
+  .nota .seg{display:inline-flex;align-items:center;flex-wrap:nowrap;border-radius:6px;padding:0 1px;transition:background .2s, box-shadow .2s;-webkit-text-stroke:0}
+  .nota .seg.lit{background:rgba(255,207,26,.22);box-shadow:0 0 0 2px var(--n-br),0 0 22px rgba(255,207,26,.45)}
+  .nota .br{color:var(--n-br)} .nota .ar{color:var(--n-arrow)}
+  .nota .l{color:var(--n-l)} .nota .m{color:var(--n-m)} .nota .h{color:var(--n-h)}
+  .nota .auto{color:var(--n-auto);font-size:.82em} .nota .sp{color:var(--n-sp)} .nota .sys{color:var(--n-sys)}
+  .nota .plus{color:var(--n-br)} .nota .dot{color:#fff} .nota .txt{color:#fff;font-size:.82em}
+  .nota.sm{font-size:1.12rem;padding:5px 10px;display:inline-flex;border-radius:5px}
+  .nota.sm span{-webkit-text-stroke:4px #000}
+
+  /* ---------- why ---------- */
+  .rule{background:linear-gradient(135deg,rgba(201,162,74,.16),rgba(201,162,74,.03));border:1px solid var(--gold);border-radius:8px;padding:22px 24px;margin-bottom:18px}
+  .rule .big{font-size:1.35rem;font-weight:900;line-height:1.5}
+  .rule .big em{font-style:normal;color:var(--gold-hi)}
+  .rule p{margin-top:8px;color:var(--parch-dim);font-size:.92rem}
+  .bar-demo{margin-top:16px;display:grid;gap:8px;font-family:"Noto Sans TC",sans-serif;font-size:.85rem}
+  .bar-row{display:grid;grid-template-columns:130px 1fr 70px;align-items:center;gap:10px}
+  .bar-row .track{position:relative;height:18px;background:rgba(255,255,255,.06);border-radius:3px}
+  .bar-row .fill{position:absolute;inset:0 auto 0 0;border-radius:3px}
+  .bar-row .limit{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+  .bar-row .ok{color:var(--green);font-weight:900}.bar-row .ng{color:var(--bad);font-weight:900}
+  .reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .rs{background:var(--stone-2);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+  .rs h4{font-size:1rem;font-weight:900;margin-bottom:4px}
+  .rs h4 span{color:var(--gold);font-family:Cinzel,serif;margin-right:6px}
+  .rs p{font-size:.86rem;color:var(--parch-dim)}
+  .rs p b{color:var(--parch)}
+
+  /* ---------- route map ---------- */
+  .routes{display:grid;gap:14px}
+  .route{background:var(--stone-2);border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+  .route .from h4{font-size:1.1rem;font-weight:900;margin-bottom:8px}
+  .route .from p{font-size:.84rem;color:var(--parch-dim);margin-top:8px}
+  .route .to{display:grid;gap:8px}
+  .opt{display:grid;grid-template-columns:28px auto 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:5px;background:rgba(255,255,255,.025)}
+  .opt .mk{font-weight:900;font-size:1.2rem;text-align:center}
+  .opt.ok .mk{color:var(--green)} .opt.ng .mk{color:var(--bad)} .opt.ng{opacity:.85}
+  .opt .why{font-size:.84rem;color:var(--parch-dim)}
+  .opt .why b{color:var(--parch)}
+
+  /* ---------- frame table ---------- */
+  .ftable{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+  .ftable th{font-weight:900;text-align:left;color:var(--gold-hi);border-bottom:1px solid var(--gold);padding:8px 10px;white-space:nowrap}
+  .ftable td{border-bottom:1px solid var(--line);padding:10px;vertical-align:middle}
+  .ftable td.f{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:1.3rem;color:var(--gold-hi);text-align:center}
+  .ftable td.f small{font-size:.7rem;color:var(--parch-dim);display:block;font-weight:700}
+  .ftable .tag-ok{color:var(--green);font-weight:900}.ftable .tag-ng{color:var(--bad);font-weight:900}
+  .tablewrap{overflow-x:auto;background:var(--stone-2);border:1px solid var(--line);border-radius:8px;padding:6px 14px 10px}
+
+  /* ---------- key points ---------- */
+  .points{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .pt{display:grid;grid-template-columns:auto 1fr;gap:14px;background:var(--stone-2);border:1px solid var(--line);border-radius:6px;padding:18px}
+  .pt .no{font-family:Cinzel,serif;font-weight:900;font-size:2rem;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--gold);min-width:1.2em;text-align:center}
+  .pt h4{font-size:1.05rem;font-weight:900;margin-bottom:4px}
+  .pt p{font-size:.88rem;color:var(--parch-dim)} .pt p b{color:var(--parch)}
+
+  /* ---------- legend ---------- */
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .leg{background:var(--stone-2);border:1px solid var(--line);padding:14px;border-radius:5px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .leg p{font-size:.85rem;color:var(--parch-dim)} .leg p b{color:var(--parch)}
+
+  /* ---------- combos ---------- */
+  .group-head{margin:40px 0 14px;scroll-margin-top:70px}
+  .group-head h3{font-size:1.5rem;font-weight:900;display:flex;align-items:center;gap:12px}
+  .group-head h3 .lv{font-family:"Noto Sans TC",sans-serif;font-size:.8rem;font-weight:900;background:var(--gold);color:var(--stone);padding:.15em .7em;border-radius:3px}
+  .group-head p{color:var(--parch-dim);font-size:.9rem;margin-top:2px}
+  .combo{background:linear-gradient(180deg,var(--stone-2),var(--stone));border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-bottom:16px}
+  .combo.untested{border-style:dashed;opacity:.92}
+  .combo-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-bottom:14px}
+  .numeral{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:2rem;line-height:1;color:var(--gold);min-width:1.6em;text-align:center}
+  .combo h4{font-size:1.25rem;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .badge{font-size:.72rem;font-weight:900;padding:.15em .7em;border-radius:999px;white-space:nowrap}
+  .badge.easy{background:rgba(158,199,164,.18);color:var(--green);border:1px solid var(--green)}
+  .badge.pop{background:rgba(240,211,138,.16);color:var(--gold-hi);border:1px solid var(--gold-hi)}
+  .badge.hard{background:rgba(232,130,107,.14);color:#e8826b;border:1px solid #e8826b}
+  .badge.you{background:rgba(212,87,255,.16);color:#e3a3ff;border:1px solid #d457ff}
+  .badge.test{background:rgba(224,179,65,.12);color:var(--warn);border:1px dashed var(--warn)}
+  .when{font-size:.92rem;margin-top:4px} .when b{color:var(--gold-hi)}
+  .cost{font-size:.82rem;color:#7fb3d6}
+  .play{font:inherit;font-weight:600;font-size:.88rem;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.45em 1.1em;border-radius:3px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .play:hover{background:var(--gold);color:var(--stone)}
+  .play:disabled{opacity:.4;cursor:default;background:transparent;color:var(--gold)}
+  .note{margin-top:12px;font-size:.9rem;color:var(--parch-dim)}
+  .note b{color:var(--parch)} .note .w{color:var(--warn)}
+
+  /* ---------- practice ---------- */
+  .steps-list{counter-reset:s;display:grid;gap:10px}
+  .steps-list li{list-style:none;counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;background:var(--stone-2);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:.92rem}
+  .steps-list li::before{content:counter(s);font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:1.4rem;color:var(--gold);text-align:center}
+  .steps-list li b{color:var(--gold-hi)}
+  .steps-list li span{color:var(--parch-dim);display:block;font-size:.85rem}
+
+  /* ---------- situations ---------- */
+  .sits{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+  .sit{background:var(--stone-2);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .sit .q{font-weight:900;font-size:1.05rem}
+  .sit .q::before{content:"Q ";font-family:Cinzel,serif;color:var(--gold)}
+  .sit .a{font-size:.88rem;color:var(--parch-dim)} .sit .a b{color:var(--parch)}
+  .sit .x{font-size:.8rem;color:#e8826b}
+
+  /* ---------- moves ---------- */
+  .mgroup{margin-bottom:26px}
+  .mgroup h3{font-size:1.1rem;font-weight:900;margin-bottom:4px}
+  .mgroup > p{font-size:.84rem;color:var(--parch-dim);margin-bottom:12px}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .mv{background:var(--stone-2);border:1px solid var(--line);border-radius:5px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .mv .nick{font-weight:900;font-size:1.05rem}
+  .mv .nick small{font-weight:400;color:var(--parch-dim);font-size:.75rem;margin-left:6px}
+  .mv .use{font-size:.85rem;color:var(--parch-dim);line-height:1.6} .mv .use .w{color:var(--warn)}
+
+  footer{border-top:1px solid var(--line);padding-top:20px;margin-top:60px;font-size:.8rem;color:var(--parch-dim)}
+  footer a{color:var(--gold)} footer li{margin-left:1.2em}
+
+  @media (max-width:760px){
+    .wrap{padding:34px 14px 72px}
+    .combo{padding:16px 12px}
+    .combo-head{grid-template-columns:auto 1fr}
+    .combo-head .play{grid-column:1/-1;justify-self:start}
+    .nota{font-size:1.2rem;padding:10px}
+    .route{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:90px 1fr 54px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">STREET FIGHTER 6 · MODERN CONTROLS</div>
+    <h1>瑪莉莎 新手攻略</h1>
+    <p class="sub">現代操作。先看「<b>為什麼接不到</b>」和「<b>接法地圖</b>」，搞懂打中什麼能接什麼，再照 Lv1 → Lv4 的順序練連段。</p>
+  </header>
+
+  <nav>
+    <a href="#why">為什麼接不到</a>
+    <a href="#map">接法地圖</a>
+    <a href="#lv1">連段 Lv1–4</a>
+    <a href="#test">待實測</a>
+    <a href="#practice">怎麼練</a>
+    <a href="#tips">新手重點</a>
+    <a href="#sits">狀況解法</a>
+    <a href="#moves">招式速查</a>
+<a href="marisa-guide.html" style="border-color:#f0d38a;color:#f0d38a;font-weight:900">★ 總整理</a>    <a href="marisa-baige-notes.html" style="border-color:#4dffa6;color:#4dffa6">白鴿教學整理 →</a>
+    <a href="marisa-tamsui-notes.html" style="border-color:#5fd3e0;color:#5fd3e0">淡水人教學整理 →</a>
+  </nav>
+
+  <div class="caveat">
+    <span>⚠</span>
+    <div><b>箭頭以角色面向右邊為準</b>，站在右邊時左右相反。<br>
+    幀數是照你貼的表，「Auto 中.中 接不上中反轉拳」是你實測的結果。其他寫「待實測」的連段，練之前請先在訓練模式確認。</div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <div class="section-title" id="why">CUR NON</div>
+  <div class="section-h">為什麼接不到？</div>
+  <div class="section-d">先搞懂這一條規則，大部分「接不起來」都能自己找到原因。</div>
+
+  <div class="rule">
+    <div class="big">下一招的<em>出招速度（發生幀數）</em>，要比<br>對手<em>被打中後還不能動的時間</em>更短，才接得上。</div>
+    <p>出招太慢，對手已經恢復，就會擋住。1 秒是 60 幀，差 1 幀就接不上。<br>
+    <b style="color:var(--parch)">中攻擊</b>讓對手不能動的時間短，只能接快的招；<b style="color:var(--parch)">重攻擊</b>讓對手不能動比較久，才接得上慢的招。</p>
+    <div class="bar-demo" id="bardemo"></div>
+  </div>
+
+  <div class="reasons" id="reasons"></div>
+
+  <!-- ================= ROUTE MAP ================= -->
+  <div class="section-title" id="map">VIAE</div>
+  <div class="section-h">接法地圖：打中什麼 → 能接什麼</div>
+  <div class="section-d">左邊是你<b>已經打中</b>的招，右邊是後面能不能接。</div>
+  <div class="routes" id="routes"></div>
+
+  <!-- ================= FRAME TABLE ================= -->
+  <div class="section-title">TABULA</div>
+  <div class="section-h">反轉拳四種版本</div>
+  <div class="section-d">連段最常用到的招，四個版本差很多。數字來自你貼的資料。</div>
+  <div class="tablewrap"><table class="ftable" id="ftable"></table></div>
+
+  <!-- ================= COMBOS ================= -->
+  <div class="section-title">COMBINATIONES</div>
+  <div class="section-h">連段（由簡單到難）</div>
+  <div class="section-d"><span class="badge easy">新手OK</span> 按法簡單　<span class="badge pop">★ 最常用</span> 常用　<span class="badge you">你的圖片</span> 照你給的圖片　<span class="badge test">待實測</span> 還沒確定現代接得上</div>
+  <main id="combos"></main>
+
+  <!-- ================= PRACTICE ================= -->
+  <div class="section-title" id="practice">EXERCITATIO</div>
+  <div class="section-h">接不起來時，訓練模式這樣測</div>
+  <div class="section-d">不用猜，遊戲會告訴你哪裡斷掉。</div>
+  <ol class="steps-list">
+    <li><div><b>打開幀數表</b><span>訓練模式設定裡打開「幀數表（Frame Meter）」，畫面會顯示每招的出招速度和空檔。</span></div></li>
+    <li><div><b>看連段數字</b><span>畫面上出現「2 HIT、3 HIT」並一直往上加，才是真的連上。數字斷掉重新從 1 開始，就是那一下沒接上。</span></div></li>
+    <li><div><b>讓電腦「第一下之後防禦」</b><span>把假人的防禦設定改成「第一下後防禦」。如果後面被擋住，代表中間有空檔，這組不是真連段。</span></div></li>
+    <li><div><b>打開按鍵顯示</b><span>確認自己的方向有沒有轉對、Auto 有沒有放開或按住。</span></div></li>
+    <li><div><b>一次只換一個地方</b><span>接不上時，先把最後一段換成更快的招（例如 OD 反轉拳），接上了再往後加。</span></div></li>
+  </ol>
+
+  <!-- ================= KEY POINTS ================= -->
+  <div class="section-title" id="tips">PRAECEPTA</div>
+  <div class="section-h">新手重點</div>
+  <div class="section-d">瑪莉莎的強項和弱點。</div>
+  <div class="points" id="points"></div>
+
+  <!-- ================= LEGEND ================= -->
+  <div class="section-title" id="legend">LEGENDA</div>
+  <div class="section-h">怎麼看按法</div>
+  <div class="section-d">一個【 】是一段，打中後馬上接下一段。</div>
+  <div class="legend" id="legendlist"></div>
+
+  <!-- ================= SITUATIONS ================= -->
+  <div class="section-title" id="sits">RESPONSA</div>
+  <div class="section-h">狀況解法</div>
+  <div class="section-d">遇到這種情況，就這樣做。</div>
+  <div class="sits" id="sitlist"></div>
+
+  <!-- ================= MOVES ================= -->
+  <div class="section-title" id="moves">ARMA</div>
+  <div class="section-h">招式速查</div>
+  <div class="section-d">現代操作的按法。</div>
+  <div id="movelist"></div>
+
+  <footer>
+    <p>資料來源：幀數與反轉拳特性取自你提供的資料；其餘整理自社群攻略（非官方，請以遊戲內招式表與幀數表為準）：</p>
+    <ul>
+      <li><a href="https://note.com/nikotarosun/n/nb893441eaca2?hl=en">にこ太郎：瑪莉莎攻略・連段與起身壓制（2025/3）</a></li>
+      <li><a href="https://note.com/nikotarosun/n/n57445b69a88e?hl=en">にこ太郎：瑪莉莎 1700 MR 心得（2024/10）</a></li>
+      <li><a href="https://note.com/mas2276/n/n71a81d51c073?hl=en">Master 段位玩家瑪莉莎心得（2025/4）</a></li>
+      <li><a href="https://wiki.supercombo.gg/w/Street_Fighter_6/Marisa/Combos">SuperCombo Wiki</a> ／ <a href="https://www.streetfighter.com/6/en-us/character/marisa/movelist">官方招式表</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+/* ================= notation renderer ================= */
+const TOKEN = /\([^)]*\)|輕|中|重|SP|DP|DI|[↓↙←→↘↗↖↑]|＋|\+|\.|\/|【|】|[^【】()輕中重↓↙←→↘↗↖↑＋+./]+/g;
+function tok(t){
+  if (t[0]==='(') return `<span class="auto">${t}</span>`;
+  if (t==='輕') return '<span class="l">輕</span>';
+  if (t==='中') return '<span class="m">中</span>';
+  if (t==='重') return '<span class="h">重</span>';
+  if (t==='SP') return '<span class="sp">SP</span>';
+  if (t==='DP'||t==='DI') return `<span class="sys">${t}</span>`;
+  if (/[↓↙←→↘↗↖↑]/.test(t)) return `<span class="ar">${t}</span>`;
+  if (t==='＋'||t==='+') return '<span class="plus">＋</span>';
+  if (t==='.') return '<span class="dot">.</span>';
+  if (t==='/') return '<span class="dot">／</span>';
+  return `<span class="txt">${t}</span>`;
+}
+function nota(str, small){
+  const segs = str.match(/【[^】]*】|[^【]+/g) || [];
+  const html = segs.map(s=>{
+    const isSeg = s.startsWith('【');
+    const body = ((isSeg ? s.slice(1,-1) : s).match(TOKEN)||[]).map(tok).join('');
+    return isSeg ? `<span class="seg"><span class="br">【</span>${body}<span class="br">】</span></span>` : `<span class="seg">${body}</span>`;
+  }).join('');
+  return `<div class="nota${small?' sm':''}">${html}</div>`;
+}
+const $ = id => document.getElementById(id);
+
+/* ================= WHY: bar demo ================= */
+// window after Auto 中.中 ≈ 16f (inferred: OD 16f connects, 中 17f doesn't)
+const WINDOW = 16, MAXF = 24;
+const BARS = [
+  ['OD 反轉拳', 16, true], ['中反轉拳', 17, false], ['重反轉拳', 21, false]
+];
+$('bardemo').innerHTML =
+  `<div style="color:var(--parch-dim);font-size:.8rem">例：Auto 中.中 打中後，白線是對手恢復的時間（約 ${WINDOW} 幀，從你的資料推算）</div>` +
+  BARS.map(([n,f,ok])=>`<div class="bar-row"><span>${n}</span>
+    <div class="track"><div class="fill" style="width:${f/MAXF*100}%;background:${ok?'var(--green)':'var(--bad)'}"></div><div class="limit" style="left:${WINDOW/MAXF*100}%"></div></div>
+    <span class="${ok?'ok':'ng'}">${f} 幀 ${ok?'✓':'✗'}</span></div>`).join('');
+
+const REASONS = [
+  ['招式太慢', '最常見的原因。中攻擊後面接<b>重反轉拳（21 幀）</b>、<b>中反轉拳（17 幀）</b>都太慢。換成<b>OD 反轉拳（16 幀）</b>。'],
+  ['起手太輕', '想接慢的招，<b>起手要用重攻擊</b>：後重拳【←重】或蓄力重拳【重(按住)】。'],
+  ['按太慢', '取消要在<b>打中的瞬間</b>輸入。可以在前一招還沒打完時就開始轉方向，按鍵晚一點按。'],
+  ['Auto 按著／放開搞錯', '<b>按住 Auto 時，按鍵的效果會變</b>。例如按住 Auto 再按 ←SP 會出 OD 反轉拳。照按法上的 (Auto按住) 來按。'],
+  ['距離太遠', '中拳兩下會把對手推開，<b>打不到的招當然接不上</b>。靠近一點再起手。'],
+  ['打中後倒地的招', '<b>輕、中反轉拳打中後對手直接倒地</b>，後面不能再追。要追擊就用重或 OD 版（會彈地）。'],
+  ['方向轉反了', '角色在右邊時，<b>前後要反過來</b>。'],
+  ['第一下其實被擋', '第一下被擋住，後面當然連不上。<b>看到打中才接</b>，沒打中就停。']
+];
+$('reasons').innerHTML = REASONS.map((r,i)=>`<div class="rs"><h4><span>${i+1}</span>${r[0]}</h4><p>${r[1]}</p></div>`).join('');
+
+/* ================= ROUTE MAP ================= */
+const ROUTES = [
+  {from:'Auto 中.中', n:'【(Auto按住)中.中】', desc:'中攻擊起手，對手不能動的時間短。',
+   to:[
+     [true, '【↓↙←輕＋中】 / 【(Auto按住)←SP】', '<b>OD 反轉拳（16 幀）</b>：夠快，打中會彈地，後面還能追擊。要 2 格鬥氣。'],
+     [false,'【↓↙←中】 / 【←SP】', '<b>中反轉拳（17 幀）</b>：慢 1 幀，你實測接不上。'],
+     [false,'【↓↙←重】', '<b>重反轉拳（21 幀）</b>：太慢。']
+   ]},
+  {from:'後重拳 / 蓄力重拳', n:'【←重】 / 【重(按住)】', desc:'重攻擊起手，對手不能動比較久。',
+   to:[
+     [true, '【↓↙←重.→輕】', '<b>重反轉拳</b>：接得上，不用鬥氣。打中會彈地，後面能追擊。'],
+     [true, '【↓↙←輕＋中.→輕】', '<b>OD 反轉拳</b>：一樣接得上，但重版就夠了，省下鬥氣。']
+   ]},
+  {from:'OD 反轉拳 / 重反轉拳打中', n:'（對手撞地彈起來）', desc:'對手在空中，還不能動。',
+   to:[
+     [true, '【↓↘→重】', '<b>重短劍</b>：不用鬥氣的收尾。'],
+     [true, '【↓↘→↓↘→重】', '<b>超必殺</b>：有條就放，傷害最高。'],
+     [true, '【DP→→】【←重】…', '<b>綠衝</b>過去再打一次，用 1 格鬥氣延長連段。']
+   ]},
+  {from:'下輕（輕攻擊）', n:'【↓輕】', desc:'最快的起手，但傷害低。',
+   to:[
+     [true, '【↓↙←輕】', '<b>輕反轉拳（12 幀）</b>：接得上，但對手直接倒地，不能追擊。'],
+     [false,'【↓↙←中】', '中反轉拳：輕攻擊後更來不及。']
+   ]},
+  {from:'輕／中反轉拳打中', n:'（對手直接倒地）', desc:'連段到這裡就結束了。',
+   to:[
+     [false,'任何追擊', '對手已經倒地，打不到。'],
+     [true, '【DP→→】', '<b>綠衝過去壓起身</b>：在他起來時摔或打。']
+   ]}
+];
+$('routes').innerHTML = ROUTES.map(r=>`<div class="route">
+  <div class="from"><h4>打中：${r.from}</h4>${nota(r.n,true)}<p>${r.desc}</p></div>
+  <div class="to">${r.to.map(([ok,n,w])=>`<div class="opt ${ok?'ok':'ng'}"><span class="mk">${ok?'✓':'✗'}</span>${nota(n,true)}<span class="why">${w}</span></div>`).join('')}</div>
+</div>`).join('');
+
+/* ================= FRAME TABLE ================= */
+const FT = [
+  ['輕反轉拳','【↓↙←輕】',12,'輕攻擊起手就接得上','<span class="tag-ng">直接倒地</span>，不能追擊'],
+  ['中反轉拳','【↓↙←中】 / 【←SP】',17,'表上寫中拳後可接，<b>但你實測 Auto 中.中 後接不上</b>','<span class="tag-ng">直接倒地</span>，不能追擊'],
+  ['OD 反轉拳','【↓↙←輕＋中】 / 【(Auto按住)←SP】',16,'<span class="tag-ok">中攻擊起手就穩定接得上</span>','<span class="tag-ok">彈地</span>，可接綠衝或超必殺；有對空無敵、破甲'],
+  ['重反轉拳','【↓↙←重】',21,'最慢，<b>只有後重拳或蓄力重攻擊</b>後接得上','<span class="tag-ok">彈地</span>，不用鬥氣就能追擊重短劍或綠衝']
+];
+$('ftable').innerHTML = `<tr><th>版本</th><th>按法</th><th>發生</th><th>什麼後面接得上</th><th>打中後</th></tr>` +
+  FT.map(r=>`<tr><td><b>${r[0]}</b></td><td>${nota(r[1],true)}</td><td class="f">${r[2]}<small>幀</small></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+/* ================= COMBOS ================= */
+const GROUPS = [
+  {id:'lv1', lv:'Lv1', name:'一定接得上', desc:'不用轉指令，先練這些。'},
+  {id:'lv2', lv:'Lv2', name:'中拳 → OD 反轉拳', desc:'Auto 中.中 後面唯一接得上的是 OD 反轉拳。先練這段，再加追擊。'},
+  {id:'lv3', lv:'Lv3', name:'重攻擊起手，不用鬥氣', desc:'用後重拳或蓄力重拳起手，就能接重反轉拳，省下鬥氣。'},
+  {id:'lv4', lv:'Lv4', name:'綠衝延伸', desc:'用 1 格鬥氣綠衝過去，再打一輪。'},
+  {id:'test', lv:'?', name:'待實測', desc:'從經典操作的攻略改寫，還不確定現代接不接得上。先用訓練模式測過再用。'}
+];
+const COMBOS = [
+  {g:'lv1', title:'自動連段（中）', b:['easy'], when:'<b>任何時候</b>', cost:'不用',
+   n:'【(Auto按住)中.中.中.中】', note:'Auto 按住，中一直按。最穩，傷害較低。'},
+  {g:'lv1', title:'自動連段（重）', b:['easy'], when:'想多一點傷害', cost:'有條時可能自動用掉',
+   n:'【(Auto按住)重.重.重.重】', note:'跟中版一樣，改按重。'},
+
+  {g:'lv1', title:'中 Auto ＋ 短劍（白鴿推薦）', b:['easy','pop'], when:'<b>中距離</b>，不用確認有沒有打到', cost:'不用',
+   n:'【(Auto按住)中.中】【SP】', note:'按住 Auto 打中、中，<b>放開 Auto 再按 SP</b>（白鴿影片按鍵紀錄確認）。打到約 2000；被擋推開 -5 不會被確反。不要一直狂按。'},
+  {g:'lv2', title:'中拳 → OD 反轉拳（一鍵）', b:['easy','pop'], when:'<b>中拳打中</b>、有 2 格鬥氣', cost:'2 格',
+   n:'【(Auto按住)中.中.←SP】', note:'<b>Auto 從頭按到尾</b>：中、中、←SP。按住 Auto 時 ←SP 會出 OD 反轉拳。<span class="w">⚠ 按法照你貼的表，請先實測。</span>'},
+  {g:'lv2', title:'中拳 → OD 反轉拳（自己轉）', b:['you'], when:'<b>中拳打中</b>、有 2 格鬥氣', cost:'2 格',
+   n:'【(Auto按住)中.中】【↓↙←輕＋中.→輕】', note:'你圖片的前半段。上一組一鍵版接不上的話，用這個。'},
+  {g:'lv2', title:'＋ 重短劍收尾', b:['you','pop'], when:'接上 OD 反轉拳後，想多打一點', cost:'2 格',
+   n:'【(Auto按住)中.中】【↓↙←輕＋中.→輕】【↓↘→重】', note:'對手彈起來時接重短劍。'},
+  {g:'lv2', title:'＋ 超必殺收尾', b:['you','pop'], when:'有超必殺條、想打大傷害', cost:'2 格＋超必殺',
+   n:'【(Auto按住)中.中】【↓↙←輕＋中.→輕】【↓↘→重】【↓↘→↓↘→重】', note:'你圖片上的完整連段。'},
+
+  {g:'lv3', title:'後重拳 → 重反轉拳', b:['pop'], when:'<b>後重拳打中</b>', cost:'不用',
+   n:'【←重】【↓↙←重.→輕】【↓↘→重】', note:'重攻擊起手，所以 21 幀的重反轉拳接得上。打中彈地，再接重短劍。<span class="w">⚠ 如果 .→輕 讓後面接不上，拿掉試試。</span>'},
+  {g:'lv3', title:'蓄力重拳 → 重反轉拳', b:['pop'], when:'<b>蓄力重拳打中</b>（對手出招時打中最好）', cost:'不用',
+   n:'【重(按住)】【↓↙←重.→輕】【↓↘→重】', note:'跟上一組一樣，起手換成蓄力重拳。'},
+
+  {g:'lv4', title:'後重拳綠衝連段', b:['pop','hard'], when:'<b>後重拳打中</b>、有 1 格鬥氣', cost:'1 格',
+   n:'【←重】【↓↙←重.→輕】【DP→→】【←重】【→↓↘重】', note:'重反轉拳彈地後<b>綠衝</b>過去，再打一次後重拳，最後用重超人拳收尾。'},
+  {g:'lv4', title:'蓄力重拳綠衝連段', b:['hard'], when:'<b>蓄力重拳打中</b>、有 1 格鬥氣', cost:'1 格',
+   n:'【重(按住)】【←重】【↓↙←重.→輕】【DP→→】【←重】【→↓↘重】', note:'不用超必殺條的大傷害。'},
+
+  {g:'test', title:'靠牆基本', b:['test'], when:'對手背靠牆', cost:'5 格',
+   n:'【(Auto按住)中.中】【DP】【←重】【→↓↘輕＋中】【↓↘→↓↘→重】', note:'中拳後按 DP 綠衝，再接後重拳、OD 超人拳、超必殺。沒有超必殺條就改成安全帽指令投。'},
+  {g:'test', title:'鬥氣衝擊（靠牆）', b:['test'], when:'對手背靠牆時鬥氣衝擊打中', cost:'只用 DI',
+   n:'【DI】【←重(按住)】【←重】【↓↙←重.→輕】【←重(按住)】【↓↘→重】', note:'對手撞牆後再接。'},
+  {g:'test', title:'鬥氣衝擊（中央）', b:['test'], when:'畫面中間鬥氣衝擊打中', cost:'DI＋1 格',
+   n:'【DI】【←重(按住)】【←重】【↓↙←重.→輕】【DP→→】【←重】【→↓↘重】', note:'靠近牆邊時最好用。'},
+  {g:'test', title:'靠牆省鬥氣', b:['test'], when:'對手背靠牆', cost:'2 格',
+   n:'【(Auto按住)中.中】【↓↙←輕＋中.→輕】【←重(按住)】【↓↘→重】', note:'蓄力後重拳被擋住也是你先動。'},
+  {g:'test', title:'下輕起手', b:['test'], when:'貼身、想用最快的招起手', cost:'不用',
+   n:'【↓輕】【↓↙←輕】', note:'照你的表：輕攻擊後接輕反轉拳。打中直接倒地。<span class="w">⚠ 現代的 ↓輕 是哪一招請確認。</span>'}
+];
+const BADGE = {easy:'<span class="badge easy">新手OK</span>', pop:'<span class="badge pop">★ 最常用</span>', hard:'<span class="badge hard">進階</span>', you:'<span class="badge you">你的圖片</span>', test:'<span class="badge test">待實測</span>'};
+
+let k=0, html='';
+for (const g of GROUPS){
+  html += `<div class="group-head" id="${g.id}"><h3><span class="lv">${g.lv}</span>${g.name}</h3><p>${g.desc}</p></div>`;
+  for (const c of COMBOS.filter(x=>x.g===g.id)){
+    k++;
+    html += `<section class="combo${c.b.includes('test')?' untested':''}"><div class="combo-head">
+      <div class="numeral">${k}</div>
+      <div><h4>${c.title} ${c.b.map(x=>BADGE[x]).join('')}</h4>
+        <div class="when">使用時機：${c.when}</div><div class="cost">鬥氣：${c.cost}</div></div>
+      <button class="play">▶ 逐段播放</button></div>
+      ${nota(c.n)}<div class="note">${c.note}</div></section>`;
+  }
+}
+$('combos').innerHTML = html;
+
+/* ================= KEY POINTS ================= */
+const POINTS = [
+  ['中拳起手只接快的招', 'Auto 中.中 後面<b>只接得上 OD 反轉拳</b>。想接重反轉拳，起手要換成後重拳或蓄力重拳。'],
+  ['SP 短劍是萬用招', '對手<b>跳過來、衝過來、用鬥氣衝擊</b>都按 SP。它可以硬吃一下再打回去。'],
+  ['短劍怕下段', '對手蹲著出腳時<b>不要按短劍</b>，先蹲著擋。'],
+  ['蓄力重拳是主力', '按住重拳蓄力再放開。<b>被擋住也削很多鬥氣條</b>，打中還能接重反轉拳。'],
+  ['防守是弱點', '她沒有起身無敵的招。被壓著時<b>先擋，不要亂按</b>。'],
+  ['沒蓄力的拳腳別亂按', '不蓄力的拳腳被擋住<b>是對手先動</b>。要壓人用蓄力招。'],
+  ['把對手推到牆邊', '她在牆邊最強，<b>OD 反轉拳</b>、綠衝連段都能推牆。'],
+  ['留鬥氣條', '鬥氣條用光會燒盡，很危險。<b>連段最多用到剩 2 格</b>，除非能打死對手。']
+];
+$('points').innerHTML = POINTS.map((p,i)=>`<div class="pt"><div class="no">${i+1}</div><div><h4>${p[0]}</h4><p>${p[1]}</p></div></div>`).join('');
+
+/* ================= LEGEND ================= */
+const LEGEND = [
+  ['【輕】【中】【重】', '<b>輕、中、重</b>攻擊鍵。'],
+  ['【SP】', '<b>必殺技鍵</b>，按一下直接出招（傷害少約兩成）。'],
+  ['【↓↘→重】', '方向<b>依序按一遍</b>，最後按攻擊鍵。'],
+  ['【中.中】', '<b>「.」＝接著再按</b>，同一段裡連著按。'],
+  ['【(Auto按住)中.中】', '紫色括號是<b>要按住的鍵</b>。'],
+  ['【↓↙←輕＋中】', '<b>＋＝同時按</b>。方向＋輕＋中＝OD 版，用 2 格鬥氣。'],
+  ['【DP→→】', '按 DP 再按前前，<b>綠衝</b>過去。'],
+  ['【中】【SP】', '<b>一段打中後，馬上接下一段</b>。']
+];
+$('legendlist').innerHTML = LEGEND.map(l=>`<div class="leg">${nota(l[0],true)}<p>${l[1]}</p></div>`).join('');
+
+/* ================= SITUATIONS ================= */
+const SITS = [
+  {q:'對手跳過來', n:'【SP】', a:'按 <b>SP 短劍</b>打下來。', x:'看到起跳就按，太晚會被踩。'},
+  {q:'對手綠衝過來', n:'【SP】', a:'<b>SP 短劍</b>硬吃一下打回去。'},
+  {q:'對手用鬥氣衝擊', n:'【SP】 / 【DI】', a:'<b>SP 短劍</b>打得贏，或<b>也用鬥氣衝擊</b>打回去。'},
+  {q:'對手一直丟飛行道具', n:'【↓SP】 / 【SA3】', a:'用<b>超人拳</b>飛過去打（要預判）；有 SA3 的話，<b>看到波再按一鍵 SA3</b> 都來得及穿過去。'},
+  {q:'對手蹲著出腳', n:'【↙(蹲著擋)】', a:'<b>蹲著擋</b>，擋完再反擊。', x:'不要按短劍，它擋不住下段。'},
+  {q:'擋住對手的大招', n:'【←重】【↓↙←重.→輕】【↓↘→重】', a:'用<b>後重拳起手</b>反擊，對手大招收招慢，重攻擊打得到。'},
+  {q:'對手一直擋', n:'【輕＋中】 / 【重(按住)】', a:'靠近<b>摔</b>他，或打<b>蓄力重拳</b>削鬥氣條。'},
+  {q:'對手按住招架等你', n:'【輕＋中】', a:'招架怕摔，<b>直接摔</b>。'},
+  {q:'被逼到牆邊', n:'【↙(擋)】 / 【↗】', a:'先擋，找機會<b>往前跳出去</b>。對手跳過來就 <b>SP</b>。'},
+  {q:'倒地起來被壓', n:'【↙(擋)】', a:'<b>先擋</b>。有超必殺條再用超必殺反擊。'},
+  {q:'對手鬥氣條用光了', n:'【重(按住)】 / 【DI】', a:'狂打<b>蓄力重拳</b>，推到牆邊用<b>鬥氣衝擊</b>，他擋住也會被撞暈。'},
+  {q:'自己鬥氣條用光了', n:'【←】', a:'<b>拉開距離</b>，等鬥氣條回來。', x:'靠牆被鬥氣衝擊會直接被撞暈。'}
+];
+$('sitlist').innerHTML = SITS.map(s=>`<div class="sit"><div class="q">${s.q}</div>${nota(s.n,true)}<div class="a">${s.a}</div>${s.x?`<div class="x">${s.x}</div>`:''}</div>`).join('');
+
+/* ================= MOVES ================= */
+const MOVES = [
+  {group:'必殺技', desc:'按 SP 最簡單；自己轉可以選輕／中／重，而且比較痛。', list:[
+    {nick:'羅馬短劍', en:'Gladius', n:'【SP】 / 【↓↘→重】', use:'最好用的招，打跳過來、綠衝過來的都好用。連段收尾用重版。<span class="w">擋不住下段。</span>'},
+    {nick:'反轉拳', en:'Dimachaerus', n:'【←SP】 / 【↓↙←重.→輕】', use:'連段核心。輕、中版打中直接倒地；<b>重版和 OD 版會彈地，可以追擊</b>。看上面的四種版本表。'},
+    {nick:'超人拳', en:'Phalanx', n:'【↓SP】 / 【→↓↘重】', use:'往前飛撲打一拳，飛過飛行道具（要預判，看到波才按來不及），被擋住也是你先動。一鍵是 ↓SP（白鴿影片確認）。'},
+    {nick:'安全帽（架式）', en:'Scutum', n:'【→SP(按住)】', use:'按住擺架式，上半身有護甲，吸到攻擊會自動反擊。一定要用 SP 才按得出來。'},
+    {nick:'安全帽 → 指令投', en:'', n:'【→SP(按住).↓SP】', use:'安全帽中按 ↓＋攻擊派生指令投（新手狂按 ↓＋SP 就好）。←＋攻擊是遠距離下段、→＋攻擊是中段。'},
+    {nick:'OD 版', en:'Overdrive', n:'【↓↙←輕＋中】 / 【(Auto按住)←SP】', use:'方向＋輕＋中，或按住 Auto 再按 SP。用 2 格鬥氣，出招更快、效果更強。'},
+    {nick:'四馬戰車', en:'Quadriga', n:'【(Auto按住)中.中.中.中】', use:'往前衝的攻擊，現代只在自動連段最後出現。'}
+  ]},
+  {group:'超必殺', desc:'要用超必殺條。', list:[
+    {nick:'超必殺', en:'Super Art', n:'【↓↘→↓↘→重】', use:'照你圖片上的按法。<span class="w">⚠ 三種超必殺各是哪個按法，請看招式表。</span>'}
+  ]},
+  {group:'常用拳腳', desc:'連段起手和壓制最常用的。', list:[
+    {nick:'後重拳', en:'', n:'【←重】', use:'<b>重攻擊起手</b>，後面接得上重反轉拳。'},
+    {nick:'蓄力重拳', en:'', n:'【重(按住)】', use:'主力。被擋住也削很多鬥氣條，打中接重反轉拳。'},
+    {nick:'蓄力後重拳', en:'', n:'【←重(按住)】', use:'被擋住也是你先動，適合繼續壓。'},
+    {nick:'中拳兩連', en:'', n:'【(Auto按住)中.中】', use:'<b>中攻擊起手</b>，後面只接得上 OD 反轉拳。'}
+  ]},
+  {group:'共通動作', desc:'每個角色都有。', list:[
+    {nick:'摔', en:'', n:'【輕＋中】', use:'貼身抓對手，對付一直擋的人。'},
+    {nick:'招架', en:'Drive Parry', n:'【DP】', use:'按住擋掉攻擊，擋準了還能回鬥氣。'},
+    {nick:'綠衝', en:'Drive Rush', n:'【DP→→】', use:'衝到對手身邊。平常衝要 1 格，拳腳打中後按 DP 衝要 3 格。'},
+    {nick:'鬥氣衝擊', en:'Drive Impact', n:'【DI】', use:'能硬吃兩下的重擊，打中靠牆的對手會撞牆。'}
+  ]}
+];
+$('movelist').innerHTML = MOVES.map(g=>`<div class="mgroup"><h3>${g.group}</h3><p>${g.desc}</p>
+  <div class="mgrid">${g.list.map(m=>`<div class="mv"><div class="nick">${m.nick}${m.en?`<small>${m.en}</small>`:''}</div>${nota(m.n,true)}<div class="use">${m.use}</div></div>`).join('')}</div></div>`).join('');
+
+/* ================= playback ================= */
+const sleep = ms=>new Promise(r=>setTimeout(r,ms));
+$('combos').addEventListener('click', async e=>{
+  const btn=e.target.closest('.play'); if(!btn) return;
+  const segs=[...btn.closest('.combo').querySelectorAll('.nota .seg')];
+  btn.disabled=true; btn.textContent='播放中…';
+  for (const s of segs){ s.classList.add('lit'); await sleep(750); s.classList.remove('lit'); await sleep(120); }
+  btn.disabled=false; btn.textContent='▶ 逐段播放';
+});
+</script>
+<script>/* 網站版不附教學筆記：線上時隱藏連到筆記的連結，本機打開照常 */
+if(location.protocol.startsWith("http"))document.querySelectorAll('a[href="marisa-baige-notes.html"],a[href="marisa-tamsui-notes.html"]').forEach(a=>{if(a.closest("nav"))a.remove();else a.replaceWith(a.textContent);});</script>
+</body>
+</html>
