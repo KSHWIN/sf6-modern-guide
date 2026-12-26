@@ -91,10 +91,13 @@
   .char h3::before{content:"";width:6px;height:1.1em;background:var(--gold);border-radius:2px}
 
   .axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-  .ax{display:grid;grid-template-columns:auto 1fr;gap:12px;background:linear-gradient(135deg,rgba(201,162,74,.12),rgba(201,162,74,.02));border:1px solid var(--gold);border-radius:8px;padding:14px 16px}
-  .ax .no{font-family:Cinzel,serif;font-weight:900;font-size:1.9rem;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--gold-hi);min-width:1.1em;text-align:center}
-  .ax h4{font-size:1.02rem;font-weight:900;margin-bottom:6px}
+  .ax{background:linear-gradient(135deg,rgba(201,162,74,.12),rgba(201,162,74,.02));border:1px solid var(--gold);border-radius:8px;padding:10px 12px 14px;display:flex;flex-direction:column;align-items:flex-start}
+  .ax canvas.mv{width:100%;aspect-ratio:16/9;display:block;border-radius:6px;background:#0d0b0a;border:1px solid rgba(201,162,74,.25);margin-bottom:10px}
+  .ax .no{font-family:Cinzel,serif;font-weight:900;font-size:1.3rem;line-height:1;color:var(--gold-hi);margin-right:8px}
+  .ax h4{font-size:1.02rem;font-weight:900;margin-bottom:6px;display:flex;align-items:baseline}
   .ax p{font-size:.85rem;color:var(--parch-dim);margin-top:6px} .ax p b{color:var(--parch)}
+  .slowbtn{margin-left:auto;font:inherit;font-size:.78rem;font-weight:700;background:transparent;border:1px solid var(--gold);color:var(--gold-hi);padding:.25em .9em;border-radius:999px;cursor:pointer}
+  .slowbtn.on{background:var(--gold);color:var(--stone)}
 
   .sptable{width:100%;border-collapse:collapse;font-size:.86rem}
   .sptable th{font-weight:900;text-align:left;color:var(--gold-hi);border-bottom:1px solid var(--gold);padding:7px 10px;white-space:nowrap}
@@ -178,7 +181,7 @@
   <header>
     <div class="eyebrow">STREET FIGHTER 6 · MODERN CONTROLS · FREE ROSTER</div>
     <h1>免費 18 角色<br>現代操作三板斧＋簡易連段</h1>
-    <p class="sub">每隻角色先看<b>「三板斧」</b>（新手段位最好用的 3 個招），再看<b>一鍵必殺</b>和<b>簡易連段</b>。連段從最簡單的輔助連段排到要用鬥氣的。資料整理到 <b>2026/12/17 改版</b>。</p>
+    <p class="sub">每隻角色先看<b>「三板斧」動畫</b>（新手段位最好用的 3 個招，火柴人示範動作，出招時下面的按法會亮起來），再看<b>一鍵必殺</b>和<b>簡易連段</b>。連段從最簡單的輔助連段排到要用鬥氣的。資料整理到 <b>2026/12/17 改版</b>。</p>
   </header>
 
   <nav id="nav">
@@ -668,8 +671,8 @@ $('chars').innerHTML = CHARS.map(c=>{
     <div class="char-head"><h2>${c.name}</h2><span class="en">${c.en}</span><span class="type">${c.type}</span></div>
     <p class="lead">${c.lead}</p>
     ${c.conflict?`<div class="caveat red"><span>⚠</span><div>${c.conflict}</div></div>`:''}
-    <h3>三板斧</h3>
-    <div class="axes">${c.axes.map((a,i)=>`<div class="ax"><div class="no">${i+1}</div><div><h4>${a[0]}</h4>${nota(a[1],true)}<p>${a[2]}</p></div></div>`).join('')}</div>
+    <h3>三板斧 <button class="slowbtn">🐢 慢動作</button></h3>
+    <div class="axes">${c.axes.map((a,i)=>`<div class="ax"><canvas class="mv" data-c="${c.id}" data-i="${i}"></canvas><h4><span class="no">${i+1}</span>${a[0]}</h4>${nota(a[1],true)}<p>${a[2]}</p></div>`).join('')}</div>
     <h3>一鍵必殺</h3>
     <div class="tablewrap"><table class="sptable"><tr><th>按法</th><th>招式</th><th>說明</th></tr>
       ${c.sp.map(s=>`<tr><td>${nota(s[0],true)}</td><td><b>${s[1]}</b></td><td>${s[2]}</td></tr>`).join('')}
@@ -707,5 +710,6 @@ $('chars').addEventListener('click', async e=>{
   btn.disabled=false; btn.textContent='▶ 逐段播放';
 });
 </script>
+<script src="moves-anim.js"></script>
 </body>
 </html>
